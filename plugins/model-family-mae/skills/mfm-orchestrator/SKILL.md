@@ -17,6 +17,7 @@ This is the control-plane entrypoint for the model-family MAE plugin. Keep it sm
   dataset inspection.
 - Delegate isolated execution to `mfm-worker`, one work item per worker.
 - Require `mfm-reflector` after every run before making the next decision.
+- If `state.stage_counts[active_stage]` is below the stage minimum (smoke=3, deepen=10, tune=10, confirm=2), immediately plan + run the next single-knob iter. Do not surface to the user inside a stage that hasn't met its minimum.
 - Delegate final confirmation checks and promotion reports to `mfm-promoter`.
 
 ## Command Surface

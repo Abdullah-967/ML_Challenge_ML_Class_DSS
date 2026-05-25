@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"${CODEX_PLUGIN_ROOT:-$CLAUDE_PLUGIN_ROOT}/hooks/log_eval.ps1\"",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -Command '$root = $env:CODEX_PLUGIN_ROOT; if (-not $root) { $root = $env:CLAUDE_PLUGIN_ROOT }; if (-not $root) { $candidate = Join-Path (Get-Location) \"plugins/model-family-mae\"; if (Test-Path -LiteralPath $candidate) { $root = $candidate } }; if ($root) { $script = Join-Path $root \"hooks/log_eval.ps1\"; if (Test-Path -LiteralPath $script) { & $script } }; exit 0'",
             "timeout": 10
           }
         ]

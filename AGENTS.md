@@ -140,8 +140,15 @@ Notebooks are not on the decision path except where explicitly created after a
 human accepts a plugin promotion report. `mfm_cli.py promote` validates a
 reflected candidate and reports it to the human; it does not write prediction
 artifacts, replace the global champion, or register DagsHub/MLflow runs. A
-human-accepted global winner should have a dedicated
-`experiments/<family>/<family>.ipynb` notebook that mirrors the accepted recipe
-and generates/logs CV metrics, model artifacts, prediction artifacts, and
-`family_status=global_champion` to DagsHub/MLflow. Treat
-`practicals_notebooks/` as course material, not submission pipeline code.
+model-family search is a pre-human candidate-training layer: it produces
+controlled evidence and candidate reports, while acceptance and follow-up
+notebook experimentation remain human-owned. A
+human-accepted global winner should have a dedicated notebook package at
+`experiments/<family>/notebooks/<model_name>/`, containing
+`<model_name>.ipynb`, `experiment.py`, and any `predicted.json`/`predicted.zip`
+created by that notebook. The notebook mirrors the accepted recipe and
+generates/logs CV metrics, model artifacts, prediction artifacts, and
+`family_status=global_champion` to DagsHub/MLflow. Use
+`mfm_cli.py final-notebook "<family>" --model-name "<model_name>"` to create the
+package after human acceptance. Treat `practicals_notebooks/` as course
+material, not submission pipeline code.

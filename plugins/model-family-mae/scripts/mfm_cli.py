@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 
 from mfm_io import project_root, write_json_or_print
-from mfm_ops import analyze_features, execute_work_item, init_family, inventory_payload, plan_work_item, promote_family, reflect_result
+from mfm_ops import analyze_features, create_final_notebook, execute_work_item, init_family, inventory_payload, plan_work_item, promote_family, reflect_result
 
 
 def cmd_inventory(args: argparse.Namespace) -> int:
@@ -78,6 +78,20 @@ def cmd_promote(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_final_notebook(args: argparse.Namespace) -> int:
+    payload = create_final_notebook(
+        project_root(args.project_root),
+        args.family,
+        run_id=args.run_id,
+        model_name=args.model_name,
+        copy_existing_artifacts=args.copy_existing_artifacts,
+        move_existing_artifacts=args.move_existing_artifacts,
+        write_predictions=args.write_predictions,
+    )
+    write_json_or_print(payload, args.output)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project-root", default=".")
@@ -134,6 +148,27 @@ def build_parser() -> argparse.ArgumentParser:
     promote.add_argument("family")
     promote.add_argument("--run-id", required=True, help="Reflected confirmation run to promote.")
     promote.set_defaults(func=cmd_promote)
+
+    final_notebook = subcommands.add_parser("final-notebook")
+    final_notebook.add_argument("family")
+    final_notebook.add_argument("--run-id", help="Accepted run to package. Defaults to the family best/current source.")
+    final_notebook.add_argument("--model-name", help="Directory and notebook name under experiments/<family>/notebooks/.")
+    final_notebook.add_argument(
+        "--copy-existing-artifacts",
+        action="store_true",
+        help="Copy experiments/<family>/predicted.json and predicted.zip into the notebook directory.",
+    )
+    final_notebook.add_argument(
+        "--move-existing-artifacts",
+        action="store_true",
+        help="Move experiments/<family>/predicted.json and predicted.zip into the notebook directory.",
+    )
+    final_notebook.add_argument(
+        "--write-predictions",
+        action="store_true",
+        help="Generate predicted.json and predicted.zip immediately. Otherwise the notebook writes them when run.",
+    )
+    final_notebook.set_defaults(func=cmd_final_notebook)
     return parser
 
 

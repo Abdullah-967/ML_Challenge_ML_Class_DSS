@@ -7,6 +7,12 @@ EUR) for the Tilburg ML challenge. The decision metric is 5-fold CV MAE with
 The final submission artifact is `predicted.zip` containing exactly one archive
 entry named `predicted.json`.
 
+The workflow is intentionally a pre-human candidate-training layer. The
+automated loop runs controlled model-family search, validation, reflection, and
+promotion reports; humans accept or reject promotions and use the resulting
+notebook package for follow-up hyperparameter exploration, audit, and final
+artifact generation.
+
 ## Source of Truth
 
 - `AGENTS.md` and `CLAUDE.md` define the operating rules for coding agents.
@@ -16,12 +22,13 @@ entry named `predicted.json`.
 
 ## Repository Layers
 
-- Global champion layer: top-level `experiment.py`, `results.tsv`, `run.log`,
-  and final `predicted.{json,zip}` artifacts.
+- Global champion layer: top-level `experiment.py`, `results.tsv`, and
+  `run.log`.
 - Model-family exploration layer: `experiments/<family>/` workspaces created and
   maintained by the `model-family-mae` plugin.
-- Notebook tracking layer: post-acceptance notebooks under
-  `experiments/<family>/<family>.ipynb` for DagsHub/MLflow audit and monitoring.
+- Notebook tracking layer: post-acceptance notebook packages under
+  `experiments/<family>/notebooks/<model_name>/` for DagsHub/MLflow audit,
+  monitoring, and colocated prediction artifacts.
 
 ## Experiment Loop
 
@@ -29,12 +36,19 @@ Use the `model-family-mae` plugin from the repository root. The canonical flow
 is:
 
 ```text
-inventory -> init -> plan -> run -> reflect -> promote
+inventory -> init -> plan -> run -> reflect -> promote -> final-notebook
 ```
 
 Reflection is mandatory before a run is used as evidence. It records the run in
 the family/global result logs and updates the family state. A run without
 reflection is not a decision point.
+
+Everything through `promote` is candidate training and evidence generation for
+human review, not the final human acceptance step.
+
+`final-notebook` is only for a human-accepted promotion. It creates the
+`experiments/<family>/notebooks/<model_name>/` package used for audit,
+DagsHub/MLflow tracking, and package-local prediction artifacts.
 
 In the plugin, `promote` means candidate validation and reporting. It validates
 an explicit reflected run and reports the candidate, experiment path, CV
@@ -65,9 +79,10 @@ When the plugin reports a promotable candidate, the human decision is:
 2. Ignore or park it as runner-up evidence.
 
 When the human accepts a promotion, turn the accepted candidate into a dedicated
-notebook. That notebook generates the accepted winner's prediction artifacts,
-registers the run in DagsHub/MLflow, and leaves the promoted code/artifacts under
-Git.
+notebook package under `experiments/<family>/notebooks/<model_name>/`. That
+notebook generates the accepted winner's prediction artifacts in the same
+directory, supports further human hyperparameter experiments, registers the run
+in DagsHub/MLflow, and leaves the promoted code/artifacts under Git.
 
 ## DagsHub and MLflow
 
@@ -81,7 +96,7 @@ The notebook should mirror the accepted recipe and log:
 - fold MAEs, `cv_mae`, and `cv_mae_std`;
 - `family_status=global_champion`;
 - final model artifacts;
-- `predicted.json` and `predicted.zip`.
+- `predicted.json` and `predicted.zip` under the notebook package directory.
 
 Git is the source of truth for code and promoted repository artifacts.
 DagsHub/MLflow stores run metadata, metrics, models, and prediction artifacts.

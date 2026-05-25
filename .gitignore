@@ -18,3 +18,13 @@ experiments/*/predicted.zip
 
 .claude/
 .agents/
+.cursor/
+leader_board_prediction/
+codabench_leaderboard_submission/
+
+.deliverables/
+
+.assignment_description.md 
+.submission_form.md 
+
+

@@ -1,6 +1,6 @@
 # Experiment Layout
 
-Use this reference when creating or resuming `experiments/<model_family>/`, logging family results, or turning a human-accepted winner into notebook/artifact form.
+Use this reference when creating or resuming `experiments/<model_family>/`, logging family results, or turning a human-accepted winner into notebook/artifact form. Model-family search is a pre-human candidate-training layer: it records controlled evidence first, then hands accepted recipes to notebooks for human follow-up and final artifacts.
 
 ## Table Of Contents
 
@@ -38,9 +38,12 @@ experiments/<model_family>/
       result.json
       stdout.log
       stderr.log
-  <model_family>.ipynb          # only after human acceptance
-  predicted.json                # only after accepted-winner notebook run
-  predicted.zip                 # only after accepted-winner notebook run
+  notebooks/                    # only after human acceptance
+    <model_name>/
+      <model_name>.ipynb
+      experiment.py
+      predicted.json            # only after accepted-winner notebook run
+      predicted.zip             # only after accepted-winner notebook run
 ```
 
 Every runnable experiment file must expose the `fit_predict(train_records, validation_records)` interface expected by bundled `scripts/eval_family.py` and accepted-winner notebooks.
@@ -80,6 +83,12 @@ Report a promotable candidate for human review:
 
 ```powershell
 python "plugins/model-family-mae/scripts/mfm_cli.py" promote "<model_family>" --run-id "<confirmed_run_id>"
+```
+
+After human acceptance, create the final notebook package:
+
+```powershell
+python "plugins/model-family-mae/scripts/mfm_cli.py" final-notebook "<model_family>" --run-id "<accepted_run_id>" --model-name "<model_name>"
 ```
 
 ## Canonical Evaluation
@@ -153,7 +162,7 @@ Keep notes concise. The results table is the source of run history.
 When a plugin promotion report is accepted by a human, create or update:
 
 ```text
-experiments/<model_family>/<model_family>.ipynb
+experiments/<model_family>/notebooks/<model_name>/<model_name>.ipynb
 ```
 
 Use this standalone model-family notebook pattern:
@@ -176,8 +185,8 @@ Only human-accepted winners should write prediction artifacts. The accepted
 winner notebook writes:
 
 ```text
-experiments/<model_family>/predicted.json
-experiments/<model_family>/predicted.zip
+experiments/<model_family>/notebooks/<model_name>/predicted.json
+experiments/<model_family>/notebooks/<model_name>/predicted.zip
 ```
 
 The zip entry must be named exactly `predicted.json`.
