@@ -1,0 +1,15 @@
+{
+  "family": "xgboost_v12",
+  "stage": "deepen",
+  "feature_lane": "v7_anchor_per_type_blend04",
+  "description": "v12 deepen iter5 (BLEND local minimum probe): single knob vs iter3 family best = HIGH_BLEND_WEIGHT 0.5 -> 0.4. Iter3 (BLEND=0.5) lifted -8.82 vs lane A, iter4 (BLEND=0.7) regressed +70.13 vs iter3. The BLEND axis has a local optimum near 0.5. This iter probes BLEND=0.4 to confirm 0.5 is the local min (iter5 should land between iter3 and lane A) or find a better value (iter5 < iter3). After iter5 the BLEND axis is mapped at 3 points and the next dimension can be tested.",
+  "params_summary": "deepen_iter5_per_type_blend04",
+  "seed": 42,
+  "run_id": "20260518-172139-deepen-v7_anchor_per_type_blend04",
+  "experiment_source": "experiments\\xgboost_v12\\current_experiment.py",
+  "created_at": "20260518-172139",
+  "change_kind": "hyperparameter",
+  "hypothesis_unit": "per_type_hyperparam_heterogeneity",
+  "feature_group": "n_a",
+  "anchor_run_id": "20260516-080957-deepen-v7_anchor_per_type_blend"
+}

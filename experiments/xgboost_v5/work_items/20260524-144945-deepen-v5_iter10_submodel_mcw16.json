@@ -1,0 +1,13 @@
+{
+  "family": "xgboost_v5",
+  "stage": "deepen",
+  "feature_lane": "v5_iter10_submodel_mcw16",
+  "description": "Leaderboard follow-up from submitted v5 iter10: keep global model unchanged and raise only per-type sub-model min_child_weight from 5 to 16 to regularize specialist fits without changing features or test-derived choices.",
+  "params_summary": "single_knob=submodel_min_child_weight_16_on_v5_iter10",
+  "seed": 42,
+  "run_id": "20260524-144945-deepen-v5_iter10_submodel_mcw16",
+  "experiment_source": "experiments\\xgboost_v5\\best_experiment.py",
+  "created_at": "20260524-144945",
+  "change_kind": "hyperparameter",
+  "anchor_run_id": "20260508-160016-deepen-v4_anchor"
+}

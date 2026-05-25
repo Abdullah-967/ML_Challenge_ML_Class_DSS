@@ -1,0 +1,15 @@
+{
+  "family": "xgboost_v12",
+  "stage": "deepen",
+  "feature_lane": "v7_anchor_per_type_subsample09",
+  "description": "v12 deepen iter9 (per-type subsample): single knob vs iter6 family best = top-2 sub-models use subsample=0.9 (vs 0.8 globally). mcw reverted to 5 (iter8 +17 regression), n_est=8000 uniform. Hypothesis: top-2 sub-models have many rows per fold; higher subsample (more rows per tree) extracts more signal.",
+  "params_summary": "deepen_iter9_per_type_subsample09",
+  "seed": 42,
+  "run_id": "20260518-220613-deepen-v7_anchor_per_type_subsample09",
+  "experiment_source": "experiments\\xgboost_v12\\current_experiment.py",
+  "created_at": "20260518-220613",
+  "change_kind": "hyperparameter",
+  "hypothesis_unit": "per_type_hyperparam_heterogeneity",
+  "feature_group": "n_a",
+  "anchor_run_id": "20260518-201230-deepen-v7_anchor_per_type_lr04"
+}

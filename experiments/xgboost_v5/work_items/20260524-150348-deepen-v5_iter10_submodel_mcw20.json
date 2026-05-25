@@ -1,0 +1,13 @@
+{
+  "family": "xgboost_v5",
+  "stage": "deepen",
+  "feature_lane": "v5_iter10_submodel_mcw20",
+  "description": "Continue the v5 leaderboard follow-up on the same one-knob specialist-regularization axis: keep v5 iter10 global model, features, tree count, and blend unchanged; raise only per-type sub-model min_child_weight from 16 to 20.",
+  "params_summary": "single_knob=submodel_min_child_weight_20_on_v5_iter10",
+  "seed": 42,
+  "run_id": "20260524-150348-deepen-v5_iter10_submodel_mcw20",
+  "experiment_source": "experiments\\xgboost_v5\\runs\\20260524-144945-deepen-v5_iter10_submodel_mcw16\\experiment.py",
+  "created_at": "20260524-150348",
+  "change_kind": "hyperparameter",
+  "anchor_run_id": "20260524-144945-deepen-v5_iter10_submodel_mcw16"
+}

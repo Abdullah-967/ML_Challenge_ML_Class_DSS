@@ -18,15 +18,15 @@
 Promoted `20260509-174840-deepen-v4_anchor` after seed-2026 confirmation.
 The confirmed recipe beats all previous raw seed-42 iterations and improves the
 best two-seed xgboost mean, although the margin remains within the fold-noise
-band. Final artifacts are written under this family and copied to the repository
-root.
+band. Current workflow keeps accepted prediction artifacts inside the
+`experiments/<family>/notebooks/<model_name>/` package instead of the family or
+repository root.
 
 ## Artifacts
 
-- `experiments/xgboost_v6/predicted.json`
-- `experiments/xgboost_v6/predicted.zip`
-- top-level `predicted.json`
-- top-level `predicted.zip`
+- `experiments/xgboost_v6/best_experiment.py`
+- No current package-local `predicted.*` artifacts are present; regenerate with
+  `mfm_cli.py final-notebook` if v6 is re-accepted.
 
 ## Search Summary
 

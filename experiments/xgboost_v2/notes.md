@@ -36,8 +36,8 @@ xgboost_v2 lands as the new best-performing family across all four explored fami
 
 ## Artifacts
 
-- `experiments/xgboost_v2/predicted.json` (6843 predictions)
-- `experiments/xgboost_v2/predicted.zip`
+- `experiments/xgboost_v2/notebooks/xgboost_v2/predicted.json` (6843 predictions)
+- `experiments/xgboost_v2/notebooks/xgboost_v2/predicted.zip`
 - `experiments/xgboost_v2/best_experiment.py`
 - `experiments/xgboost_v2/scout_eda_ranking.tsv` (initial per-column predictive power scout)
 

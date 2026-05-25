@@ -30,8 +30,8 @@ RF lands as a third confirmed family — statistical tie with HGB iter21, real g
 
 ## Artifacts
 
-- `experiments/tree_bagging_rf/predicted.json` (6843 predictions)
-- `experiments/tree_bagging_rf/predicted.zip`
+- `experiments/tree_bagging_rf/notebooks/tree_bagging_rf/predicted.json` (6843 predictions)
+- `experiments/tree_bagging_rf/notebooks/tree_bagging_rf/predicted.zip`
 - `experiments/tree_bagging_rf/best_experiment.py`
 
 ## Stage Summary Tables

@@ -1,0 +1,16 @@
+fold_0_mae: 49,456.7346 (89.76s)
+fold_1_mae: 51,714.1648 (85.20s)
+fold_2_mae: 42,440.2202 (83.41s)
+fold_3_mae: 57,865.0069 (84.01s)
+fold_4_mae: 50,930.6668 (82.43s)
+cv_mae: 50,481.358648
+cv_mae_std: 4,938.617472
+runtime_seconds: 425.62
+{
+  "cv_mae": 50481.358647864734,
+  "cv_mae_std": 4938.617472126266,
+  "runtime_seconds": 425.6221334000584,
+  "splits": 5,
+  "seed": 42,
+  "experiment": "C:\\Users\\aldal\\OneDrive - Tilburg University\\DSS_Semester_1\\block4\\machine_learning\\ml_challenge\\ml_challenge_cursor\\experiments\\blend_v1\\runs\\20260518-230942-smoke-xgb2k_hgb_rf_equal\\experiment.py"
+}

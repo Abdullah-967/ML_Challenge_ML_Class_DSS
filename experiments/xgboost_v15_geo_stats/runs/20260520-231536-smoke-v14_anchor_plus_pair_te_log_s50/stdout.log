@@ -1,0 +1,16 @@
+fold_0_mae: 47,314.7316 (440.21s)
+fold_1_mae: 46,757.4329 (346.76s)
+fold_2_mae: 40,675.4378 (343.06s)
+fold_3_mae: 56,023.5719 (339.86s)
+fold_4_mae: 49,427.4577 (334.17s)
+cv_mae: 48,039.726384
+cv_mae_std: 4,941.057136
+runtime_seconds: 1804.66
+{
+  "cv_mae": 48039.726383769615,
+  "cv_mae_std": 4941.05713628756,
+  "runtime_seconds": 1804.6630311000627,
+  "splits": 5,
+  "seed": 42,
+  "experiment": "C:\\Users\\aldal\\OneDrive - Tilburg University\\DSS_Semester_1\\block4\\machine_learning\\ml_challenge\\ml_challenge_cursor\\experiments\\xgboost_v15_geo_stats\\runs\\20260520-231536-smoke-v14_anchor_plus_pair_te_log_s50\\experiment.py"
+}

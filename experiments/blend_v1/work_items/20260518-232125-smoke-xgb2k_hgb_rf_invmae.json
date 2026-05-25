@@ -1,0 +1,15 @@
+{
+  "family": "blend_v1",
+  "stage": "smoke",
+  "feature_lane": "xgb2k_hgb_rf_invmae",
+  "description": "blend_v1 smoke lane B (single knob vs lane A = WEIGHTING MECHANISM): same three bases (XGB n_est=2000, HGB iter300, RF n_est=200) and same preprocessing as lane A. Replace equal weights with inverse-OOF-MAE weights derived inside each outer fold: split outer-train 80/20 (random_state=42, no shuffle leak into outer-val), fit each base on inner_train, predict inner_holdout, compute holdout MAE per base in expm1 scale, set weights_i = (1/mae_i) / sum_j(1/mae_j). Refit each base on full outer-train, predict outer-val, blend with the inner-derived weights. Fold-safe: inner split lives inside outer-train; outer-val never informs the weights. Hypothesis: XGB (~46k solo) gets ~60-70% weight, HGB and RF (~50-55k solo) get ~15-20% each. Blend should land between XGB-solo (46.3k) and lane A (50.5k); if it beats v7 anchor 46308, the diversity axis is alive. Expected runtime ~12-14 min (2x lane A) due to the extra inner fit pass.",
+  "params_summary": "smoke_lane_b_inverse_oof_mae_weights",
+  "seed": 42,
+  "run_id": "20260518-232125-smoke-xgb2k_hgb_rf_invmae",
+  "experiment_source": "experiments\\blend_v1\\current_experiment.py",
+  "created_at": "20260518-232125",
+  "change_kind": "preprocessing",
+  "hypothesis_unit": "cross_family_blend_diversity",
+  "feature_group": "ensemble",
+  "anchor_run_id": "20260518-230942-smoke-xgb2k_hgb_rf_equal"
+}

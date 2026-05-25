@@ -1,0 +1,15 @@
+{
+  "family": "hgb_v1",
+  "stage": "smoke",
+  "feature_lane": "numeric_only",
+  "description": "hgb_v1 smoke lane B (numeric only floor): identical HGB estimator config to lane A (max_iter=500, lr=0.05, leaves=63, mls=20, l2=0.1, abs_error, log1p target). Drops BOTH native categoricals (6 cols: property_type, commune_first, cadastral_first, transaction_type, dept_code, region_code) AND derived ratios (6 cols + built_rel_type). Establishes the HGB floor with only raw numerics (30 cols: areas, counts, date_ordinal). Lane A delta vs lane B = (cats + ratios) contribution; lane A vs lane C (later) = ratios contribution; lane C vs lane B = cats contribution. Anchor: lane A 20260519-000955 (49877.56 +/- 4979.97). Expected: significant regression (50-55k); HGB on numerics alone is structurally weaker than HGB with high-cardinality cats.",
+  "params_summary": "smoke_lane_b_numeric_only",
+  "seed": 42,
+  "run_id": "20260519-001249-smoke-numeric_only",
+  "experiment_source": "experiments\\hgb_v1\\current_experiment.py",
+  "created_at": "20260519-001249",
+  "change_kind": "feature",
+  "hypothesis_unit": "hgb_feature_completeness",
+  "feature_group": "structural_geo",
+  "anchor_run_id": "20260519-000955-smoke-full_v7_features"
+}

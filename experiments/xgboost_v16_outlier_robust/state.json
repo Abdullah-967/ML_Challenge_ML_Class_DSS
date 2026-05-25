@@ -1,0 +1,8 @@
+{
+  "family": "xgboost_v16_outlier_robust",
+  "active_stage": "smoke",
+  "created_at": "20260521-014007",
+  "stage_counts": {},
+  "latest_run_id": null,
+  "best_run_id": null
+}

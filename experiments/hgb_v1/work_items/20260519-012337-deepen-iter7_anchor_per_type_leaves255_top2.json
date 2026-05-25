@@ -1,0 +1,15 @@
+{
+  "family": "hgb_v1",
+  "stage": "deepen",
+  "feature_lane": "iter7_anchor_per_type_leaves255_top2",
+  "description": "hgb_v1 deepen iter8 (per-type heterogeneity, v12 finding applied to HGB): single knob vs iter7 family best = top-2 sub-models (UNE MAISON, UN APPARTEMENT) use max_leaf_nodes=255 (vs 127 globally and for the other 13 sub-models). The two highest-volume property types have ~37%+24% of train rows and can absorb deeper trees without overfitting; the long-tail 13 sub-models keep 127 to avoid overfitting on small slices. Mirrors v12 lane A (depth=7 for top-2 vs depth=6 globally in XGB), which lifted ~-6 vs anchor in v12 -- this knob alone is small but combines with the BLEND axis already at 0.4. Anchor: iter7 (49035.15 +/- 4879.42). Expected runtime ~9 min (top-2 sub-models 2x leaves but only 2 of 15 sub-models scale).",
+  "params_summary": "deepen_iter8_per_type_leaves255_top2",
+  "seed": 42,
+  "run_id": "20260519-012337-deepen-iter7_anchor_per_type_leaves255_top2",
+  "experiment_source": "experiments\\hgb_v1\\current_experiment.py",
+  "created_at": "20260519-012337",
+  "change_kind": "hyperparameter",
+  "hypothesis_unit": "per_type_hyperparam_heterogeneity",
+  "feature_group": "architecture",
+  "anchor_run_id": "20260519-011322-deepen-iter6_anchor_plus_transfer4"
+}

@@ -1,0 +1,13 @@
+{
+  "family": "xgboost_v14_robust_submodels",
+  "stage": "deepen",
+  "feature_lane": "v12_top4_mcw20",
+  "description": "Deepen iter3 for xgboost_v14_robust_submodels: chain from deepen iter2 family-best mcw16, change exactly one regularization knob by raising top-4 property-type submodel min_child_weight from 16 to 20. Hypothesis: mcw16 improved raw MAE but raised std, so this cautious step checks whether the local optimum continues or whether over-regularization starts to hurt. No dataset/test.json inspection; all category levels and train-derived statistics remain fit inside each fold.",
+  "params_summary": "deepen_iter3_single_knob_top4_mcw_20",
+  "seed": 42,
+  "run_id": "20260520-153544-deepen-v12_top4_mcw20",
+  "experiment_source": "experiments\\xgboost_v14_robust_submodels\\current_experiment.py",
+  "created_at": "20260520-153544",
+  "change_kind": "hyperparameter",
+  "anchor_run_id": "20260520-150412-deepen-v12_top4_mcw16"
+}

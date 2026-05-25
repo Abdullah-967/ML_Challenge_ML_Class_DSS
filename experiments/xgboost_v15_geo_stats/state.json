@@ -1,0 +1,10 @@
+{
+  "family": "xgboost_v15_geo_stats",
+  "active_stage": "smoke",
+  "created_at": "20260520-220639",
+  "stage_counts": {
+    "smoke": 3
+  },
+  "latest_run_id": "20260520-231536-smoke-v14_anchor_plus_pair_te_log_s50",
+  "best_run_id": "20260520-221335-smoke-v14_anchor_plus_commune_te_log_s50"
+}

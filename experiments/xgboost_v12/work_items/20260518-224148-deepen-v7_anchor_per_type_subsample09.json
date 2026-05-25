@@ -1,0 +1,15 @@
+{
+  "family": "xgboost_v12",
+  "stage": "deepen",
+  "feature_lane": "v7_anchor_per_type_subsample09",
+  "description": "v12 deepen iter9 (per-type subsample): single knob vs iter6 family best = top-2 sub-models (UNE MAISON, UN APPARTEMENT) use subsample=0.9 (vs 0.8 globally). n_est and mcw reverted to iter6 anchor (8000/5). Hypothesis: high-volume sub-models with ~8k/~5k rows per fold benefit from higher per-tree subsample - more rows per tree extracts more signal without overfitting risk on volume-rich data. v8 tune confirmed global subsample=0.8 is optimal; per-type higher subsample is untested. Compare to iter6 46277.64 +/- 5731.06.",
+  "params_summary": "deepen_iter9_per_type_subsample09",
+  "seed": 42,
+  "run_id": "20260518-224148-deepen-v7_anchor_per_type_subsample09",
+  "experiment_source": "experiments\\xgboost_v12\\current_experiment.py",
+  "created_at": "20260518-224148",
+  "change_kind": "hyperparameter",
+  "hypothesis_unit": "per_type_hyperparam_heterogeneity",
+  "feature_group": "n_a",
+  "anchor_run_id": "20260518-201230-deepen-v7_anchor_per_type_lr04"
+}

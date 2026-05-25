@@ -1,0 +1,15 @@
+{
+  "family": "xgboost_v12",
+  "stage": "deepen",
+  "feature_lane": "v7_anchor_per_type_reglambda05",
+  "description": "v12 deepen iter11 (per-type reg_lambda): single knob vs iter10 family best = top-2 sub-models use reg_lambda=0.5 (vs 1.0 globally). Stack now: depth=7+BLEND=0.4+lr=0.04+subsample=0.9+colsample=0.7+reg_lambda=0.5 for top-2 only. Hypothesis: less L2 regularization on volume-rich data lets the booster fit sharper structure.",
+  "params_summary": "deepen_iter11_per_type_reglambda05",
+  "seed": 42,
+  "run_id": "20260518-231752-deepen-v7_anchor_per_type_reglambda05",
+  "experiment_source": "experiments\\xgboost_v12\\current_experiment.py",
+  "created_at": "20260518-231752",
+  "change_kind": "hyperparameter",
+  "hypothesis_unit": "per_type_hyperparam_heterogeneity",
+  "feature_group": "n_a",
+  "anchor_run_id": "20260518-224448-deepen-v7_anchor_per_type_colsample07"
+}

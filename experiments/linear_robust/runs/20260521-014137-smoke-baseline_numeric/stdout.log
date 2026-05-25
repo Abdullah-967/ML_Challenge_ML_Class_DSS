@@ -1,0 +1,16 @@
+fold_0_mae: 150,638.2689 (0.85s)
+fold_1_mae: 95,968.8275 (0.68s)
+fold_2_mae: 129,032.8938 (0.79s)
+fold_3_mae: 133,799.3439 (0.90s)
+fold_4_mae: 121,976.3288 (1.00s)
+cv_mae: 126,283.132604
+cv_mae_std: 17,859.075792
+runtime_seconds: 5.70
+{
+  "cv_mae": 126283.13260384409,
+  "cv_mae_std": 17859.075791888274,
+  "runtime_seconds": 5.696167299989611,
+  "splits": 5,
+  "seed": 42,
+  "experiment": "C:\\Users\\aldal\\OneDrive - Tilburg University\\DSS_Semester_1\\block4\\machine_learning\\ml_challenge\\ml_challenge_cursor\\experiments\\linear_robust\\runs\\20260521-014137-smoke-baseline_numeric\\experiment.py"
+}

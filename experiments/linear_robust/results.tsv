@@ -1,0 +1,2 @@
+commit_or_run_id	stage	model_family	feature_lane	cv_mae	cv_mae_std	validation_mae	runtime_seconds	status	params_summary	description
+20260521-014137-smoke-baseline_numeric	smoke	linear_robust	baseline_numeric	126283.132604	17859.075792		5.696167	keep	single_knob=baseline_numeric	smoke test for linear_robust using baseline_numeric

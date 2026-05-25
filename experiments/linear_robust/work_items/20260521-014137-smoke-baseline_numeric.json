@@ -1,0 +1,11 @@
+{
+  "family": "linear_robust",
+  "stage": "smoke",
+  "feature_lane": "baseline_numeric",
+  "description": "smoke test for linear_robust using baseline_numeric",
+  "params_summary": "single_knob=baseline_numeric",
+  "seed": 42,
+  "run_id": "20260521-014137-smoke-baseline_numeric",
+  "experiment_source": "experiments\\linear_robust\\current_experiment.py",
+  "created_at": "20260521-014137"
+}

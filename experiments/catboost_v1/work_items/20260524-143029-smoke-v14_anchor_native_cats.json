@@ -1,0 +1,11 @@
+{
+  "family": "catboost_v1",
+  "stage": "smoke",
+  "feature_lane": "v14_anchor_native_cats",
+  "description": "catboost_v1 smoke lane A (NEW family): full global-champion-style backbone. Keep the best-known numeric/date/ratio geometry from the current XGBoost champion class (date_ordinal, derived ratios, built_rel_type) plus native categorical property/transaction/geography fields, but remove all XGBoost-only submodels and blends. Single family change = swap the booster to CatBoost with ordered categorical handling. Hypothesis: CatBoost can extract cleaner signal from high-cardinality commune/cadastral categories than the now-saturated XGBoost branch and is the most credible new-family path to beat the 46.19k global bar.",
+  "params_summary": "CatBoostRegressor(iter=1200,lr=0.05,depth=8,l2=8.0,subsample=0.8,min_data_in_leaf=20,loss=MAE,log1p),v14_anchor_native_cats,date_ordinal+ratios+built_rel_type,native_cat_geo_property",
+  "seed": 42,
+  "run_id": "20260524-143029-smoke-v14_anchor_native_cats",
+  "experiment_source": "experiments\\catboost_v1\\current_experiment.py",
+  "created_at": "20260524-143029"
+}

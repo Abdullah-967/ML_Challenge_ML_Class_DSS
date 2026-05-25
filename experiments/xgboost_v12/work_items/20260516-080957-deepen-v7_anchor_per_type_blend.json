@@ -1,0 +1,15 @@
+{
+  "family": "xgboost_v12",
+  "stage": "deepen",
+  "feature_lane": "v7_anchor_per_type_blend",
+  "description": "v12 deepen iter3 (heterogeneity-by-blend-weight): single knob vs lane A = per-type BLEND weight. Top-2 volume types (UNE MAISON, UN APPARTEMENT) use blend=0.5 (specialized sub-model weighted more heavily); the other 13 sub-models keep blend=0.3 (v7 default). Depth=7 for top-2 (matching lane A; reverts iter2's depth=8 to keep single-knob discipline). Tests whether weighting the high-volume specialized sub-models more heavily extracts signal that depth heterogeneity alone did not.",
+  "params_summary": "deepen_iter3_per_type_blend",
+  "seed": 42,
+  "run_id": "20260516-080957-deepen-v7_anchor_per_type_blend",
+  "experiment_source": "experiments\\xgboost_v12\\current_experiment.py",
+  "created_at": "20260516-080957",
+  "change_kind": "hyperparameter",
+  "hypothesis_unit": "per_type_hyperparam_heterogeneity",
+  "feature_group": "n_a",
+  "anchor_run_id": "20260515-222325-smoke-v7_anchor_per_type_depth"
+}

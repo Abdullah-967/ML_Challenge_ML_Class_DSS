@@ -332,3 +332,63 @@ Target the user requested ("global winner by far", ~2x noise = -2400 below v4 2-
 **Decision: PARK xgboost_v5.** Add 2 small accumulating knobs (top10 sub-models, n_est=5000) DO produce a directional lift over v4, but the combined effect (-203 on 2-seed mean) is well within fold noise and far from "by far". v4 W''''' remains global champion.
 
 The structural reason: v4 was already exhaustively explored (40 deepen iters, kept 11 knobs accumulating -2046 over v2). The remaining headroom for xgboost-only architecture/capacity changes is bounded by the inherent fold noise of the dataset (~5200 std on cv_mae). Without a fundamentally different model class or dataset signal, a winner "by far" appears infeasible.
+
+## 20260524-144945-deepen-v5_iter10_submodel_mcw16
+
+- stage: deepen
+- feature_lane: v5_iter10_submodel_mcw16
+- change_kind: hyperparameter
+- hypothesis_unit: n/a
+- feature_group: n/a
+- anchor_run_id: 20260508-160016-deepen-v4_anchor
+- status: keep
+- cv_mae: 46806.59007328295
+- cv_mae_std: 5317.435124099231
+- runtime_seconds: 502.7242234000005
+- change_from_previous: single_knob=submodel_min_child_weight_16_on_v5_iter10
+- hypothesis: Leaderboard follow-up from submitted v5 iter10: keep global model unchanged and raise only per-type sub-model min_child_weight from 5 to 16 to regularize specialist fits without changing features or test-derived choices.
+- observation: pending: interpret fold/runtime signal before next action.
+- comparison: pending: compare against previous, family best, and global best.
+- significance: pending: apply pooled-std noise rule.
+- attribution: one-knob work item; verify no bundled changes before promotion.
+- next_hypothesis: pending: one-knob next action or gate decision.
+
+## 20260524-150348-deepen-v5_iter10_submodel_mcw20
+
+- stage: deepen
+- feature_lane: v5_iter10_submodel_mcw20
+- change_kind: hyperparameter
+- hypothesis_unit: n/a
+- feature_group: n/a
+- anchor_run_id: 20260524-144945-deepen-v5_iter10_submodel_mcw16
+- status: keep
+- cv_mae: 46826.00014709057
+- cv_mae_std: 5265.121252598227
+- runtime_seconds: 544.9516322999843
+- change_from_previous: single_knob=submodel_min_child_weight_20_on_v5_iter10
+- hypothesis: Continue the v5 leaderboard follow-up on the same one-knob specialist-regularization axis: keep v5 iter10 global model, features, tree count, and blend unchanged; raise only per-type sub-model min_child_weight from 16 to 20.
+- observation: pending: interpret fold/runtime signal before next action.
+- comparison: pending: compare against previous, family best, and global best.
+- significance: pending: apply pooled-std noise rule.
+- attribution: one-knob work item; verify no bundled changes before promotion.
+- next_hypothesis: pending: one-knob next action or gate decision.
+
+## 20260524-151603-deepen-v5_iter10_submodel_mcw16_seed2026
+
+- stage: deepen
+- feature_lane: v5_iter10_submodel_mcw16_seed2026
+- change_kind: diagnostic
+- hypothesis_unit: n/a
+- feature_group: n/a
+- anchor_run_id: 20260524-144945-deepen-v5_iter10_submodel_mcw16
+- status: keep
+- cv_mae: 47090.70059891674
+- cv_mae_std: 3150.8446972824795
+- runtime_seconds: 557.7044800000149
+- change_from_previous: confirm_seed2026_submodel_mcw16_on_v5_iter10
+- hypothesis: Confirm the new xgboost_v5 family-best mcw16 specialist-regularization recipe with alternate KFold random_state=2026. No recipe, feature, preprocessing, or test-derived change.
+- observation: pending: interpret fold/runtime signal before next action.
+- comparison: pending: compare against previous, family best, and global best.
+- significance: pending: apply pooled-std noise rule.
+- attribution: one-knob work item; verify no bundled changes before promotion.
+- next_hypothesis: pending: one-knob next action or gate decision.

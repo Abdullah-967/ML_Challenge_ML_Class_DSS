@@ -35,9 +35,6 @@ Only after lane C won smoke did the search deepen along capacity:
 
 ## Artifacts
 
-- `experiments/xgboost_v7/predicted.json`
-- `experiments/xgboost_v7/predicted.zip`
-- `experiments/xgboost_v7/xgboost_v7.ipynb`
-- top-level `predicted.json`
-- top-level `predicted.zip`
-- top-level `solution.ipynb`
+- `experiments/xgboost_v7/notebooks/xgboost_v7/predicted.json`
+- `experiments/xgboost_v7/notebooks/xgboost_v7/predicted.zip`
+- `experiments/xgboost_v7/notebooks/xgboost_v7/xgboost_v7.ipynb`

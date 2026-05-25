@@ -1,0 +1,15 @@
+{
+  "family": "xgboost_v15_geo_stats",
+  "stage": "smoke",
+  "feature_lane": "v14_anchor_plus_pair_te_log_s50",
+  "description": "Smoke lane C: add fold-safe smoothed log-target encoding on commune_section_pair only on top of the xgboost_v14 robust-submodels best run. Single geography-granularity feature-unit change; architecture and submodel heterogeneity stay fixed.",
+  "params_summary": "single_knob=commune_section_pair_target_encoding_log_s50_on_v14_best",
+  "seed": 42,
+  "run_id": "20260520-231536-smoke-v14_anchor_plus_pair_te_log_s50",
+  "experiment_source": "experiments\\xgboost_v15_geo_stats\\current_experiment.py",
+  "created_at": "20260520-231536",
+  "change_kind": "feature",
+  "hypothesis_unit": "geo_granularity",
+  "feature_group": "geography",
+  "anchor_run_id": "20260520-164341-deepen-v12_top4_mcw16_blend045"
+}

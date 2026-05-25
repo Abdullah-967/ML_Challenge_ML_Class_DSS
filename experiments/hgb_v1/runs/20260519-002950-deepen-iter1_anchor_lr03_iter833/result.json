@@ -1,0 +1,23 @@
+{
+  "run_id": "20260519-002950-deepen-iter1_anchor_lr03_iter833",
+  "family": "hgb_v1",
+  "stage": "deepen",
+  "feature_lane": "iter1_anchor_lr03_iter833",
+  "description": "hgb_v1 deepen iter3: single knob (mechanically paired) vs iter1 family best = lr 0.05 -> 0.03 paired with max_iter 500 -> 833. Preserves total step budget (500*0.05 = 833*0.03 = 25 unit-trees-of-lr). Leaves reverted to 127 (iter1 anchor; iter2 leaves=255 tied-back +41). Iter2 confirmed leaves axis saturated near 127; this iter tests the lr+iter axis. Hypothesis: slower learning rates often improve HGB on noisy targets via smoother loss-surface traversal; this is a different cap-axis dimension. If iter3 lifts >= band (~1240), the lr+iter axis is alive. If iter3 ties or regresses, lr+iter saturated too and iter4 pivots to min_samples_leaf or l2_regularization. Estimator: max_iter=833, lr=0.03, leaves=127, mls=20, l2=0.1, abs_error, log1p, native cats. Anchor for comparison: iter1 (49679.70 +/- 4985.93). Expected runtime ~2-3 min (more iters at same per-iter cost).",
+  "params_summary": "deepen_iter3_lr_iter_pair",
+  "seed": 42,
+  "status": "completed",
+  "returncode": 0,
+  "runtime_seconds": 122.36842020007316,
+  "cv_mae": 49580.772656442314,
+  "cv_mae_std": 5043.594276748684,
+  "validation_mae": null,
+  "work_item": "experiments\\hgb_v1\\work_items\\20260519-002950-deepen-iter1_anchor_lr03_iter833.json",
+  "experiment": "experiments\\hgb_v1\\runs\\20260519-002950-deepen-iter1_anchor_lr03_iter833\\experiment.py",
+  "stdout": "experiments\\hgb_v1\\runs\\20260519-002950-deepen-iter1_anchor_lr03_iter833\\stdout.log",
+  "stderr": "experiments\\hgb_v1\\runs\\20260519-002950-deepen-iter1_anchor_lr03_iter833\\stderr.log",
+  "change_kind": "capacity_pair",
+  "hypothesis_unit": "hgb_capacity_axis",
+  "feature_group": "n_a",
+  "anchor_run_id": "20260519-002220-deepen-lane_c_anchor_leaves_127"
+}

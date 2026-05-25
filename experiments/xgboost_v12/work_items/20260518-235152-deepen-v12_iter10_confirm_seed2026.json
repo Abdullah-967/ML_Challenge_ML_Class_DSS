@@ -1,0 +1,15 @@
+{
+  "family": "xgboost_v12",
+  "stage": "confirm",
+  "feature_lane": "v12_iter10_confirm_seed2026",
+  "description": "v12 STAGE 4 CONFIRM: iter10 family-best recipe at KFold seed=2026 (alternate shuffled fold split). Recipe = per-type heterogeneity stack (depth=7, BLEND=0.4, lr=0.04, subsample=0.9, colsample_bytree=0.7 for top-2 volume types UNE MAISON + UN APPARTEMENT; default values for the other 13 sub-models and the global model). Tests seed agreement before any global-winner claim. v7 promoted seed=42 is 46308.02, seed=2026 is 47233.08 (2-seed mean 46770.55, fold gap +925). If v12 iter10's seed=2026 is in v7's seed=2026 ballpark or better, 2-seed mean comparison decides promote vs park. iter10 seed=42 was 46251.84 (-56 vs v7 seed=42).",
+  "params_summary": "confirm_iter10_recipe_seed2026",
+  "seed": 2026,
+  "run_id": "20260518-235152-deepen-v12_iter10_confirm_seed2026",
+  "experiment_source": "experiments\\xgboost_v12\\current_experiment.py",
+  "created_at": "20260518-235152",
+  "change_kind": "hyperparameter",
+  "hypothesis_unit": "per_type_hyperparam_heterogeneity",
+  "feature_group": "n_a",
+  "anchor_run_id": "20260518-224448-deepen-v7_anchor_per_type_colsample07"
+}

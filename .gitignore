@@ -22,9 +22,9 @@ experiments/*/predicted.zip
 leader_board_prediction/
 codabench_leaderboard_submission/
 
-.deliverables/
+deliverables/
 
-.assignment_description.md 
-.submission_form.md 
+assignment_description.md
+submission_form.md
 
 

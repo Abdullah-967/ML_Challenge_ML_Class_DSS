@@ -1,10 +1,11 @@
-"""xgboost_v11 reboot (axis E) -- shrunk v6 anchor + property_type x commune_first cross.
+"""xgboost_v11 deepen iter2 (axis D) -- shrunk v6 anchor + commune_section pair.
 
 Single-knob change vs Lane 2 (shrunk_v6_anchor_n1000, 48772.08):
-add one paired categorical feature `property_type_commune_first` =
-"{property_type}|{commune_first}" as a native XGBoost categorical. The
-parked velocity features (v11 smoke iter3) are removed so this is a clean
-single-knob delta against the bare shrunk anchor.
+add one paired categorical feature `commune_section_pair` =
+"{commune_first}|{cadastral_first}" as a native XGBoost categorical. Tests
+whether the 846-value cadastral granularity carries marginal signal beyond
+commune_first and cadastral_first as independent natives. Reverts the
+prior null axis E cross so this is a clean single-knob delta vs the anchor.
 """
 
 from __future__ import annotations
@@ -15,13 +16,13 @@ from xgboost import XGBRegressor
 
 TARGET_KEY = "property_value"
 MODEL_FAMILY = "xgboost_v11"
-FEATURE_LANE = "shrunk_v6_anchor_n1000_plus_type_commune_cross"
-RECIPE_VARIANT = "deepen_reboot_axis_e_type_commune_cross"
+FEATURE_LANE = "shrunk_v6_anchor_n1000_plus_commune_section_pair"
+RECIPE_VARIANT = "deepen_axis_d_commune_section_pair"
 PARAMS_SUMMARY = (
     "XGBRegressor(reg:absoluteerror,n_est=1000,lr=0.05,max_depth=6,"
     "mcw=5,subsample=0.8,colsample=0.6,reg_lambda=1.0,hist,enable_categorical=True),"
     "0.7*global+0.3*submodel(top5_types_min200,n_est=1000),log1p,"
-    "+cat=property_type_commune_first"
+    "+cat=commune_section_pair"
 )
 DATE_EPOCH = pd.Timestamp("2014-01-01")
 USE_LOG_TARGET = True
@@ -47,7 +48,7 @@ NUMERIC_COLUMNS = (
 CATEGORICAL_COLUMNS = (
     "property_type", "commune_first", "cadastral_first", "transaction_type",
     "dept_code", "region_code",
-    "property_type_commune_first",
+    "commune_section_pair",
 )
 
 SUB_MODEL_TOP_K = 5
@@ -81,13 +82,13 @@ def add_geo_first_tokens(frame):
     return frame
 
 
-def add_type_commune_cross(frame):
+def add_commune_section_pair(frame):
     frame = frame.copy()
-    pt = frame.get("property_type", pd.Series([np.nan] * len(frame))).astype(str)
     cf = frame.get("commune_first", pd.Series([np.nan] * len(frame))).astype(str)
-    pt = pt.where(pt.notna() & (pt != "nan") & (pt != ""), "MISSING")
+    sf = frame.get("cadastral_first", pd.Series([np.nan] * len(frame))).astype(str)
     cf = cf.where(cf.notna() & (cf != "nan") & (cf != ""), "MISSING")
-    frame["property_type_commune_first"] = pt + "|" + cf
+    sf = sf.where(sf.notna() & (sf != "nan") & (sf != ""), "MISSING")
+    frame["commune_section_pair"] = cf + "|" + sf
     return frame
 
 
@@ -202,7 +203,7 @@ def add_velocity_features(frame, history):
 
 def make_feature_frame_pre(records):
     base = add_derived_ratios(add_date_ordinal(add_geo_first_tokens(pd.DataFrame(records))))
-    base = add_type_commune_cross(base)
+    base = add_commune_section_pair(base)
     return base
 
 
@@ -221,7 +222,7 @@ def materialize_features(frame, category_levels):
 
 
 def fit_category_levels(records):
-    frame = add_type_commune_cross(add_geo_first_tokens(pd.DataFrame(records)))
+    frame = add_commune_section_pair(add_geo_first_tokens(pd.DataFrame(records)))
     levels = {}
     for column in CATEGORICAL_COLUMNS:
         if column in frame.columns:

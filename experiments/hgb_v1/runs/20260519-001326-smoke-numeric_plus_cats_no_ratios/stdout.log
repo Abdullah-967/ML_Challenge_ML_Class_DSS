@@ -1,0 +1,16 @@
+fold_0_mae: 48,995.0376 (13.66s)
+fold_1_mae: 51,779.3365 (9.22s)
+fold_2_mae: 41,863.0512 (8.78s)
+fold_3_mae: 57,173.5947 (8.73s)
+fold_4_mae: 49,951.9545 (8.62s)
+cv_mae: 49,952.594917
+cv_mae_std: 4,936.343900
+runtime_seconds: 49.62
+{
+  "cv_mae": 49952.59491690049,
+  "cv_mae_std": 4936.3439003432695,
+  "runtime_seconds": 49.61905369989108,
+  "splits": 5,
+  "seed": 42,
+  "experiment": "C:\\Users\\aldal\\OneDrive - Tilburg University\\DSS_Semester_1\\block4\\machine_learning\\ml_challenge\\ml_challenge_cursor\\experiments\\hgb_v1\\runs\\20260519-001326-smoke-numeric_plus_cats_no_ratios\\experiment.py"
+}

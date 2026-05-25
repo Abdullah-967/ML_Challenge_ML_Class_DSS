@@ -1,0 +1,13 @@
+{
+  "family": "xgboost_v14_robust_submodels",
+  "stage": "smoke",
+  "feature_lane": "v12_top4_blend035",
+  "description": "Smoke lane A for xgboost_v14_robust_submodels: anchor xgboost_v12 iter14 seed=42 global-best recipe, change exactly one regularization knob by shrinking top-4 property-type submodel blend weight from 0.40 to 0.35. Hypothesis: lower submodel weight reduces seed/fold variance and overfit while preserving v12 heterogeneity lift. No dataset/test.json inspection; all category levels and train-derived statistics remain fit inside each fold.",
+  "params_summary": "smoke_lane_a_single_knob_top4_blend_035",
+  "seed": 42,
+  "run_id": "20260520-120329-smoke-v12_top4_blend035",
+  "experiment_source": "experiments\\xgboost_v14_robust_submodels\\current_experiment.py",
+  "created_at": "20260520-120329",
+  "change_kind": "hyperparameter",
+  "anchor_run_id": "20260519-012412-deepen-v7_anchor_full_stack_top4"
+}

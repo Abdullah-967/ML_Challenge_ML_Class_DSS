@@ -1,0 +1,15 @@
+{
+  "family": "xgboost_v12",
+  "stage": "smoke",
+  "feature_lane": "v7_anchor_pseudohuber_objective",
+  "description": "v12 smoke lane B (pure-XGB loss function probe at v7 anchor): single knob = swap objective from reg:absoluteerror to reg:pseudohubererror. Pseudo-Huber is a smooth L1-like loss: linear for large residuals (robust like absolute_error) but quadratic near zero (smoother gradient at the optimum). v7/v8 used absolute_error throughout; the loss function axis has never been probed at this anchor. All other hyperparameters and features are identical to v7. Compare cv_mae to v7 anchor 46308.02 +/- 5754.24 (seed=42).",
+  "params_summary": "smoke_lane_b_pseudohuber",
+  "seed": 42,
+  "run_id": "20260515-222651-smoke-v7_anchor_pseudohuber_objective",
+  "experiment_source": "experiments\\xgboost_v12\\current_experiment.py",
+  "created_at": "20260515-222651",
+  "change_kind": "hyperparameter",
+  "hypothesis_unit": "objective_change_pseudohuber",
+  "feature_group": "n_a",
+  "anchor_run_id": "20260509-192702-deepen-v6_capacity_path"
+}

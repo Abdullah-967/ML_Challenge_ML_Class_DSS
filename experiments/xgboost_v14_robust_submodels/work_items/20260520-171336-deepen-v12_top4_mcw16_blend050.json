@@ -1,0 +1,13 @@
+{
+  "family": "xgboost_v14_robust_submodels",
+  "stage": "deepen",
+  "feature_lane": "v12_top4_mcw16_blend050",
+  "description": "Deepen iter6 for xgboost_v14_robust_submodels: chain from deepen iter5 family-best mcw16+blend0.45, change exactly one regularization/blend knob by increasing top-4 property-type submodel blend weight from 0.45 to 0.50. Hypothesis: blend0.45 beat blend0.40 and blend0.35, so probe whether the local optimum continues toward equal global/specialist weight. No dataset/test.json inspection; all category levels and train-derived statistics remain fit inside each fold.",
+  "params_summary": "deepen_iter6_single_knob_mcw16_blend_050",
+  "seed": 42,
+  "run_id": "20260520-171336-deepen-v12_top4_mcw16_blend050",
+  "experiment_source": "experiments\\xgboost_v14_robust_submodels\\current_experiment.py",
+  "created_at": "20260520-171336",
+  "change_kind": "hyperparameter",
+  "anchor_run_id": "20260520-164341-deepen-v12_top4_mcw16_blend045"
+}

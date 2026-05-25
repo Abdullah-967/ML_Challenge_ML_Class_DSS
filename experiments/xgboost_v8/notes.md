@@ -26,7 +26,7 @@ Pooled-std vs v7 2-seed mean: noise band ~1,000-1,400. |delta|=866 -> **tie_with
 
 ## Decision
 
-Park v8 as a **runner-up / blend candidate**, not as new global champion. Per CLAUDE.md and search_policy: "A within-noise tie versus the global champion is not grounds for promotion to global champion." Top-level `predicted.json` and global champion stay v7. v8 family-level artifacts generated for blending or future use.
+Park v8 as a **runner-up / blend candidate**, not as new global champion. Per CLAUDE.md and search_policy: "A within-noise tie versus the global champion is not grounds for promotion to global champion." The global champion stays v7. v8 package-local artifacts exist for blending or future use.
 
 ## Smoke Stage Summary (3/3 at smoke shrink n=4000/top_k=10)
 
@@ -86,10 +86,10 @@ Smoke and tune used n_estimators=4000 / top_k=10 (user-approved). Deepen and con
 ## Artifacts
 
 - `experiments/xgboost_v8/best_experiment.py` -- final candidate recipe (= seed=42 confirm experiment.py)
-- `experiments/xgboost_v8/predicted.json` -- v8 family predictions (6,843 rows)
-- `experiments/xgboost_v8/predicted.zip` -- zipped form for submission compat
+- `experiments/xgboost_v8/notebooks/xgboost_v8/predicted.json` -- v8 family predictions (6,843 rows)
+- `experiments/xgboost_v8/notebooks/xgboost_v8/predicted.zip` -- zipped form for submission compat
 - `experiments/xgboost_v8/iteration_log.md` -- 25 reflected runs (3+10+10+2)
 - `experiments/xgboost_v8/results.tsv` -- structured run history
 - `experiments/xgboost_v8/variants/*.py` -- 18 frozen recipes (3 smoke + 10 deepen + 10 tune base+overrides + 2 final)
 
-Top-level `predicted.json` and root `experiments/results.tsv` not modified — v7 remains the global champion.
+No root-level prediction artifacts are used for v8; v7 remains the global champion.

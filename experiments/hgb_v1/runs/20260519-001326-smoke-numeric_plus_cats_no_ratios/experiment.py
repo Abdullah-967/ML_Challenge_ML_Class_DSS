@@ -1,0 +1,255 @@
+"""hgb_v1 smoke lane A -- HGB on v7 feature pipeline, full features.
+
+Brand-new family. HistGradientBoostingRegressor has no MFM workspace despite
+being the listed global champion class (HGB iter22 at 50,907 per CLAUDE.md).
+The full hyperparameter axis (max_iter, learning_rate, max_leaf_nodes,
+min_samples_leaf, l2_regularization, loss) is unmapped.
+
+Smoke triad design (3 fair feature lanes, single estimator config):
+  - Lane A (this file): full v7-style features = numeric + native cats +
+    derived ratios + built_rel_type group statistic. Primary anchor.
+  - Lane B: numeric only (drop cats and ratios). Tests cat contribution.
+  - Lane C: numeric + cats only (drop derived ratios + built_rel_type).
+    Tests ratio contribution.
+
+Estimator (fixed across lanes for fair comparison):
+  HistGradientBoostingRegressor(
+    loss="absolute_error", max_iter=500, learning_rate=0.05,
+    max_leaf_nodes=63, min_samples_leaf=20, l2_regularization=0.1,
+    categorical_features=<mask>, random_state=42, early_stopping=False,
+  )
+  log1p target (mirrors v7 / HGB iter22).
+
+Anchor for comparison: v7 promoted 2-seed mean 46,770.55 (seed=42 46,308.02);
+HGB iter22 listed global champion ~50,907.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+from sklearn.ensemble import HistGradientBoostingRegressor
+
+TARGET_KEY = "property_value"
+MODEL_FAMILY = "hgb_v1"
+FEATURE_LANE = "numeric_plus_cats_no_ratios"
+RECIPE_VARIANT = "smoke_lane_c_numeric_plus_cats_drop_ratios"
+PARAMS_SUMMARY = (
+    "HGB(abs_error,max_iter=500,lr=0.05,leaves=63,mls=20,l2=0.1,native_cats),"
+    "log1p_target,v7_numeric+cats_no_ratios_no_built_rel_type"
+)
+
+HGB_LOSS = "absolute_error"
+HGB_MAX_ITER = 500
+HGB_LEARNING_RATE = 0.05
+HGB_MAX_LEAF = 63
+HGB_MIN_SAMPLES_LEAF = 20
+HGB_L2 = 0.1
+
+DATE_EPOCH = pd.Timestamp("2014-01-01")
+USE_LOG_TARGET = True
+RANDOM_STATE = 42
+
+INCLUDE_CATEGORICALS = True
+INCLUDE_DERIVED_RATIOS = False
+INCLUDE_BUILT_REL_TYPE = False
+
+NUMERIC_COLUMNS_BASE = (
+    "built_area", "house_area", "area_house_5plus_rooms", "land_area",
+    "num_lots", "num_premises", "num_houses", "num_apartments", "num_commercial",
+    "apartment_area", "num_house_5plus_rooms",
+    "area_house_4_rooms", "num_house_4_rooms",
+    "area_house_3_rooms", "num_house_3_rooms",
+    "area_house_2_rooms", "num_house_2_rooms",
+    "area_house_1_room", "num_house_1_room",
+    "area_apt_5plus_rooms", "num_apt_5plus_rooms",
+    "area_apt_4_rooms", "num_apt_4_rooms",
+    "area_apt_3_rooms", "num_apt_3_rooms",
+    "area_apt_2_rooms", "num_apt_2_rooms",
+    "area_apt_1_room", "num_apt_1_room",
+    "date_ordinal",
+)
+DERIVED_RATIO_COLUMNS = (
+    "built_per_premise", "land_per_lot", "commercial_share",
+    "apt_share", "houses_per_premise", "built_per_land",
+)
+BUILT_REL_TYPE_COLUMN = "built_rel_type"
+CATEGORICAL_COLUMNS = (
+    "property_type", "commune_first", "cadastral_first", "transaction_type",
+    "dept_code", "region_code",
+)
+
+
+def _numeric_columns():
+    cols = list(NUMERIC_COLUMNS_BASE)
+    if INCLUDE_DERIVED_RATIOS:
+        cols += list(DERIVED_RATIO_COLUMNS)
+    if INCLUDE_BUILT_REL_TYPE:
+        cols.append(BUILT_REL_TYPE_COLUMN)
+    return tuple(cols)
+
+
+def _active_categoricals():
+    return CATEGORICAL_COLUMNS if INCLUDE_CATEGORICALS else ()
+
+
+def first_token(value):
+    if value is None or (isinstance(value, float) and np.isnan(value)):
+        return np.nan
+    text = str(value).strip()
+    if not text:
+        return np.nan
+    return text.split(",")[0].strip()
+
+
+def add_geo_first_tokens(frame):
+    frame = frame.copy()
+    if "commune_codes" in frame.columns:
+        frame["commune_first"] = frame["commune_codes"].map(first_token)
+    if "cadastral_sections" in frame.columns:
+        frame["cadastral_first"] = frame["cadastral_sections"].map(first_token)
+    return frame
+
+
+def add_date_ordinal(frame):
+    frame = frame.copy()
+    if "transaction_date" in frame.columns:
+        first_date = frame["transaction_date"].astype(str).str.split(",").str[0].str.strip()
+        parsed = pd.to_datetime(first_date, errors="coerce")
+        frame["date_ordinal"] = (parsed - DATE_EPOCH).dt.days.astype("Float64")
+    else:
+        frame["date_ordinal"] = np.nan
+    return frame
+
+
+def safe_div(numerator, denominator):
+    num = pd.to_numeric(numerator, errors="coerce")
+    den = pd.to_numeric(denominator, errors="coerce")
+    den = den.where(den > 0, np.nan)
+    return num / den
+
+
+def add_derived_ratios(frame):
+    frame = frame.copy()
+    frame["built_per_premise"] = safe_div(frame.get("built_area"), frame.get("num_premises"))
+    frame["land_per_lot"] = safe_div(frame.get("land_area"), frame.get("num_lots"))
+    frame["commercial_share"] = safe_div(frame.get("num_commercial"), frame.get("num_premises"))
+    frame["apt_share"] = safe_div(frame.get("num_apartments"), frame.get("num_premises"))
+    frame["houses_per_premise"] = safe_div(frame.get("num_houses"), frame.get("num_premises"))
+    frame["built_per_land"] = safe_div(frame.get("built_area"), frame.get("land_area"))
+    return frame
+
+
+def compute_built_rel_type_map(train_frame):
+    df = pd.DataFrame({
+        "type": train_frame["property_type"].astype(str),
+        "built": pd.to_numeric(train_frame.get("built_area"), errors="coerce"),
+    })
+    df = df[(df["type"] != "nan") & df["built"].notna() & (df["built"] > 0)]
+    means = df.groupby("type")["built"].mean()
+    global_mean = df["built"].mean()
+    return means.to_dict(), global_mean
+
+
+def add_built_rel_type(frame, type_means, global_mean):
+    frame = frame.copy()
+    type_str = frame["property_type"].astype(str)
+    type_mean_per_row = type_str.map(type_means).fillna(global_mean).astype(float)
+    built = pd.to_numeric(frame.get("built_area"), errors="coerce")
+    frame["built_rel_type"] = built / type_mean_per_row.replace(0, np.nan)
+    return frame
+
+
+def make_feature_frame_pre(records):
+    frame = add_date_ordinal(add_geo_first_tokens(pd.DataFrame(records)))
+    if INCLUDE_DERIVED_RATIOS:
+        frame = add_derived_ratios(frame)
+    return frame
+
+
+def fit_category_levels(records):
+    frame = add_geo_first_tokens(pd.DataFrame(records))
+    levels = {}
+    for column in _active_categoricals():
+        if column in frame.columns:
+            levels[column] = list(pd.Series(frame[column].astype(str)).dropna().unique())
+        else:
+            levels[column] = []
+    return levels
+
+
+def materialize_features(frame, category_levels):
+    numeric_cols = _numeric_columns()
+    cat_cols = _active_categoricals()
+    numeric_part = (
+        frame.reindex(columns=list(numeric_cols))
+        .apply(pd.to_numeric, errors="coerce")
+        .replace([np.inf, -np.inf], np.nan)
+    )
+    if not cat_cols:
+        return numeric_part
+    cat_part = pd.DataFrame(index=frame.index)
+    for column in cat_cols:
+        levels = category_levels[column]
+        series = frame[column].astype(str) if column in frame.columns else pd.Series([np.nan] * len(frame), index=frame.index)
+        cat_part[column] = pd.Categorical(series, categories=levels)
+    return pd.concat([numeric_part, cat_part], axis=1)
+
+
+def make_target_array(records):
+    return np.array([record[TARGET_KEY] for record in records], dtype=np.float64)
+
+
+def build_hgb(n_features, cat_indices):
+    cat_mask = np.zeros(n_features, dtype=bool)
+    for i in cat_indices:
+        cat_mask[i] = True
+    return HistGradientBoostingRegressor(
+        loss=HGB_LOSS,
+        max_iter=HGB_MAX_ITER,
+        learning_rate=HGB_LEARNING_RATE,
+        max_leaf_nodes=HGB_MAX_LEAF,
+        min_samples_leaf=HGB_MIN_SAMPLES_LEAF,
+        l2_regularization=HGB_L2,
+        categorical_features=cat_mask if cat_indices else None,
+        random_state=RANDOM_STATE,
+        early_stopping=False,
+    )
+
+
+def fit_predict(train_records, validation_records):
+    category_levels = fit_category_levels(train_records)
+    train_pre = make_feature_frame_pre(train_records)
+    val_pre = make_feature_frame_pre(validation_records)
+
+    if INCLUDE_BUILT_REL_TYPE:
+        type_means, global_mean = compute_built_rel_type_map(train_pre)
+        train_pre = add_built_rel_type(train_pre, type_means, global_mean)
+        val_pre = add_built_rel_type(val_pre, type_means, global_mean)
+
+    train_frame = materialize_features(train_pre, category_levels)
+    val_frame = materialize_features(val_pre, category_levels)
+
+    cat_cols = _active_categoricals()
+    cat_indices = [train_frame.columns.get_loc(c) for c in cat_cols] if cat_cols else []
+
+    if cat_indices:
+        train_arr = train_frame.copy()
+        val_arr = val_frame.copy()
+        for column in cat_cols:
+            train_codes = train_frame[column].cat.codes.astype(np.int32)
+            val_codes = val_frame[column].cat.codes.astype(np.int32)
+            train_arr[column] = train_codes.where(train_codes >= 0, -1)
+            val_arr[column] = val_codes.where(val_codes >= 0, -1)
+        train_x = train_arr.values
+        val_x = val_arr.values
+    else:
+        train_x = train_frame.values
+        val_x = val_frame.values
+
+    y_train = make_target_array(train_records)
+    y_train_log = np.log1p(y_train)
+
+    model = build_hgb(train_x.shape[1], cat_indices)
+    model.fit(train_x, y_train_log)
+    return np.expm1(model.predict(val_x))

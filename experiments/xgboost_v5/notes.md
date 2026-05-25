@@ -68,11 +68,15 @@ Per protocol (search_policy.md): "A within-noise tie versus the global champion 
 - `experiments/xgboost_v5/iteration_log.md` -- full reflective log
 - `experiments/xgboost_v5/results.tsv` -- structured run history
 
-No `predicted.json` produced -- v5 is parked, not promoted, so no final-prediction artifact is generated. The promoted artifacts under `experiments/xgboost_v4/` (champion) remain authoritative.
+v5 remains parked, not promoted. Notebook/prediction packages under
+`experiments/xgboost_v5/notebooks/` are audit artifacts only; accepted
+submission artifacts remain package-local to the global champion.
 
 ## Recommended Next Action
 
-1. **Keep `xgboost_v4` as the global champion.** The promoted artifacts in `experiments/xgboost_v4/` and the top-level `solution.ipynb` based on it are the canonical submission.
+1. **Keep `xgboost_v4` as the global champion.** The champion recipe and any
+   accepted prediction artifacts should be kept in the standard
+   `experiments/<family>/notebooks/<model_name>/` package layout.
 2. If pursuing further MAE improvement, the cheapest unattempted directions are likely:
    - **Cross-family blend** of v4 anchor with `tree_bagging_rf` (currently 50843 -- much weaker, likely won't help) or a fresh `lightgbm` family (high diversity, potentially worth a smoke).
    - **Stacking** with OOF predictions as a feature for a second-pass model (NOT residual stacking -- that catastrophically failed in v4 iter19).

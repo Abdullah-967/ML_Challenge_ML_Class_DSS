@@ -1,0 +1,10 @@
+{
+  "family": "blend_v3_xgb_v12_catboost",
+  "active_stage": "smoke",
+  "created_at": "20260524-152646",
+  "stage_counts": {
+    "smoke": 1
+  },
+  "latest_run_id": "20260524-152800-smoke-xgbv12_plus_catv1_fast_w025",
+  "best_run_id": "20260524-152800-smoke-xgbv12_plus_catv1_fast_w025"
+}

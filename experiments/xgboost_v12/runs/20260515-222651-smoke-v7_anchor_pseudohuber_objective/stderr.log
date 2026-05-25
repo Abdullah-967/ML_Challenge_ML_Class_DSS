@@ -1,0 +1,34 @@
+C:\Users\abdul\OneDrive - Tilburg University\DSS_Semester_1\block4\machine_learning\ml_challenge\ml_challenge_cursor\experiments\xgboost_v12\runs\20260515-222651-smoke-v7_anchor_pseudohuber_objective\experiment.py:195: RuntimeWarning: overflow encountered in expm1
+  pred_global = np.expm1(global_model.predict(val_frame))
+C:\Users\abdul\OneDrive - Tilburg University\DSS_Semester_1\block4\machine_learning\ml_challenge\ml_challenge_cursor\experiments\xgboost_v12\runs\20260515-222651-smoke-v7_anchor_pseudohuber_objective\experiment.py:212: RuntimeWarning: overflow encountered in expm1
+  sub_pred_val = np.expm1(sub_model.predict(val_frame[val_mask]))
+C:\Users\abdul\OneDrive - Tilburg University\DSS_Semester_1\block4\machine_learning\ml_challenge\ml_challenge_cursor\experiments\xgboost_v12\runs\20260515-222651-smoke-v7_anchor_pseudohuber_objective\experiment.py:212: RuntimeWarning: overflow encountered in expm1
+  sub_pred_val = np.expm1(sub_model.predict(val_frame[val_mask]))
+C:\Users\abdul\OneDrive - Tilburg University\DSS_Semester_1\block4\machine_learning\ml_challenge\ml_challenge_cursor\experiments\xgboost_v12\runs\20260515-222651-smoke-v7_anchor_pseudohuber_objective\experiment.py:212: RuntimeWarning: overflow encountered in expm1
+  sub_pred_val = np.expm1(sub_model.predict(val_frame[val_mask]))
+C:\Users\abdul\OneDrive - Tilburg University\DSS_Semester_1\block4\machine_learning\ml_challenge\ml_challenge_cursor\experiments\xgboost_v12\runs\20260515-222651-smoke-v7_anchor_pseudohuber_objective\experiment.py:212: RuntimeWarning: overflow encountered in expm1
+  sub_pred_val = np.expm1(sub_model.predict(val_frame[val_mask]))
+C:\Users\abdul\OneDrive - Tilburg University\DSS_Semester_1\block4\machine_learning\ml_challenge\ml_challenge_cursor\experiments\xgboost_v12\runs\20260515-222651-smoke-v7_anchor_pseudohuber_objective\experiment.py:212: RuntimeWarning: overflow encountered in expm1
+  sub_pred_val = np.expm1(sub_model.predict(val_frame[val_mask]))
+C:\Users\abdul\OneDrive - Tilburg University\DSS_Semester_1\block4\machine_learning\ml_challenge\ml_challenge_cursor\experiments\xgboost_v12\runs\20260515-222651-smoke-v7_anchor_pseudohuber_objective\experiment.py:212: RuntimeWarning: overflow encountered in expm1
+  sub_pred_val = np.expm1(sub_model.predict(val_frame[val_mask]))
+C:\Users\abdul\OneDrive - Tilburg University\DSS_Semester_1\block4\machine_learning\ml_challenge\ml_challenge_cursor\experiments\xgboost_v12\runs\20260515-222651-smoke-v7_anchor_pseudohuber_objective\experiment.py:212: RuntimeWarning: overflow encountered in expm1
+  sub_pred_val = np.expm1(sub_model.predict(val_frame[val_mask]))
+C:\Users\abdul\OneDrive - Tilburg University\DSS_Semester_1\block4\machine_learning\ml_challenge\ml_challenge_cursor\experiments\xgboost_v12\runs\20260515-222651-smoke-v7_anchor_pseudohuber_objective\experiment.py:212: RuntimeWarning: overflow encountered in expm1
+  sub_pred_val = np.expm1(sub_model.predict(val_frame[val_mask]))
+C:\Users\abdul\OneDrive - Tilburg University\DSS_Semester_1\block4\machine_learning\ml_challenge\ml_challenge_cursor\experiments\xgboost_v12\runs\20260515-222651-smoke-v7_anchor_pseudohuber_objective\experiment.py:212: RuntimeWarning: overflow encountered in expm1
+  sub_pred_val = np.expm1(sub_model.predict(val_frame[val_mask]))
+C:\Users\abdul\OneDrive - Tilburg University\DSS_Semester_1\block4\machine_learning\ml_challenge\ml_challenge_cursor\experiments\xgboost_v12\runs\20260515-222651-smoke-v7_anchor_pseudohuber_objective\experiment.py:212: RuntimeWarning: overflow encountered in expm1
+  sub_pred_val = np.expm1(sub_model.predict(val_frame[val_mask]))
+Traceback (most recent call last):
+  File "C:\Users\abdul\OneDrive - Tilburg University\DSS_Semester_1\block4\machine_learning\ml_challenge\ml_challenge_cursor\plugins\model-family-mae\scripts\eval_family.py", line 112, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\abdul\OneDrive - Tilburg University\DSS_Semester_1\block4\machine_learning\ml_challenge\ml_challenge_cursor\plugins\model-family-mae\scripts\eval_family.py", line 75, in main
+    cv_mae, cv_mae_std = evaluate(module, records, args.splits, args.seed)
+                         ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\abdul\OneDrive - Tilburg University\DSS_Semester_1\block4\machine_learning\ml_challenge\ml_challenge_cursor\plugins\model-family-mae\scripts\eval_family.py", line 33, in evaluate
+    predictions = normalize_predictions(module.fit_predict(train_split, validation_split))
+  File "C:\Users\abdul\OneDrive - Tilburg University\DSS_Semester_1\block4\machine_learning\ml_challenge\ml_challenge_cursor\plugins\model-family-mae\scripts\mfm_experiment.py", line 43, in normalize_predictions
+    raise ValueError("Predictions contain NaN or infinite values")
+ValueError: Predictions contain NaN or infinite values

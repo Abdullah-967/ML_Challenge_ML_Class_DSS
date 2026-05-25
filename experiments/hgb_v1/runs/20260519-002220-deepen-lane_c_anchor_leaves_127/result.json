@@ -1,0 +1,23 @@
+{
+  "run_id": "20260519-002220-deepen-lane_c_anchor_leaves_127",
+  "family": "hgb_v1",
+  "stage": "deepen",
+  "feature_lane": "lane_c_anchor_leaves_127",
+  "description": "hgb_v1 deepen iter1: single knob vs lane C (deepen anchor) = max_leaf_nodes 63 -> 127. Lane C (numeric + 6 native cats, no derived ratios) was tied with lane A within noise and is the simpler Occam anchor. Estimator otherwise unchanged: max_iter=500, lr=0.05, min_samples_leaf=20, l2_regularization=0.1, abs_error, log1p. Hypothesis: 63 leaves (effective depth ~6) may be undersized for the high-cardinality categoricals (commune_first ~hundreds of unique communes, cadastral_first 846 levels in train). 127 leaves (depth ~7) gives HGB more capacity to split on cat values without resorting to coarser groupings. If iter1 lifts MAE >= noise_band (~1240), the capacity axis is alive and iter2 explores leaves=255 or the lr/n_iter pair. If iter1 ties or regresses, leaves saturated and iter2 pivots to a different cap-axis knob (lr+iter pair, min_samples_leaf). Anchor for comparison: lane C 20260519-001326 (49952.59 +/- 4936.34). Family best by absolute MAE: lane A 49877.56 +/- 4979.97. Expected runtime ~1-2 min (HGB scales sub-linearly with leaves at this dataset size).",
+  "params_summary": "deepen_iter1_max_leaf_127",
+  "seed": 42,
+  "status": "completed",
+  "returncode": 0,
+  "runtime_seconds": 82.37192409997806,
+  "cv_mae": 49679.69852847716,
+  "cv_mae_std": 4985.933900036727,
+  "validation_mae": null,
+  "work_item": "experiments\\hgb_v1\\work_items\\20260519-002220-deepen-lane_c_anchor_leaves_127.json",
+  "experiment": "experiments\\hgb_v1\\runs\\20260519-002220-deepen-lane_c_anchor_leaves_127\\experiment.py",
+  "stdout": "experiments\\hgb_v1\\runs\\20260519-002220-deepen-lane_c_anchor_leaves_127\\stdout.log",
+  "stderr": "experiments\\hgb_v1\\runs\\20260519-002220-deepen-lane_c_anchor_leaves_127\\stderr.log",
+  "change_kind": "hyperparameter",
+  "hypothesis_unit": "hgb_capacity_axis",
+  "feature_group": "n_a",
+  "anchor_run_id": "20260519-001326-smoke-numeric_plus_cats_no_ratios"
+}

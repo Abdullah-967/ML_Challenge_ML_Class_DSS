@@ -1,0 +1,15 @@
+{
+  "family": "xgboost_v12",
+  "stage": "deepen",
+  "feature_lane": "v7_anchor_per_type_gamma05",
+  "description": "v12 deepen iter12 (per-type gamma): single knob vs iter10 family best = top-2 sub-models use gamma=0.5 (vs 0 default). Stack: depth=7+BLEND=0.4+lr=0.04+subsample=0.9+colsample=0.7+gamma=0.5 for top-2. Hypothesis: split penalty regularization helps high-capacity sub-models avoid overfitting on noisy features. v8 tune didn't probe gamma; untested axis.",
+  "params_summary": "deepen_iter12_per_type_gamma05",
+  "seed": 42,
+  "run_id": "20260519-004232-deepen-v7_anchor_per_type_gamma05",
+  "experiment_source": "experiments\\xgboost_v12\\current_experiment.py",
+  "created_at": "20260519-004232",
+  "change_kind": "hyperparameter",
+  "hypothesis_unit": "per_type_hyperparam_heterogeneity",
+  "feature_group": "n_a",
+  "anchor_run_id": "20260518-224448-deepen-v7_anchor_per_type_colsample07"
+}

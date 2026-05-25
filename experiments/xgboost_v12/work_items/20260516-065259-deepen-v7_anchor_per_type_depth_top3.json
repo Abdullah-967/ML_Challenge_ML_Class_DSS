@@ -1,0 +1,15 @@
+{
+  "family": "xgboost_v12",
+  "stage": "deepen",
+  "feature_lane": "v7_anchor_per_type_depth_top3",
+  "description": "v12 deepen iter1 (extend lane A heterogeneity): single knob = grow DEEP_SUBMODEL_TYPES from top-2 (UNE MAISON, UN APPARTEMENT) to top-3 (add TERRAIN DE TYPE TERRE ET PRE, 2020 records ~7% of train). All other settings identical to lane A. Tests whether expanding deep-tree coverage to the third-most-common type lifts MAE beyond lane A's tie (46301.57 vs v7 46308.02). Anchor for comparison: lane A 20260515-222325 (46301.57 +/- 5744.59).",
+  "params_summary": "deepen_iter1_per_type_depth_top3",
+  "seed": 42,
+  "run_id": "20260516-065259-deepen-v7_anchor_per_type_depth_top3",
+  "experiment_source": "experiments\\xgboost_v12\\current_experiment.py",
+  "created_at": "20260516-065259",
+  "change_kind": "hyperparameter",
+  "hypothesis_unit": "per_type_hyperparam_heterogeneity",
+  "feature_group": "n_a",
+  "anchor_run_id": "20260515-222325-smoke-v7_anchor_per_type_depth"
+}

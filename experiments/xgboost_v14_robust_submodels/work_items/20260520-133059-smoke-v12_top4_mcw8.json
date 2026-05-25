@@ -1,0 +1,13 @@
+{
+  "family": "xgboost_v14_robust_submodels",
+  "stage": "smoke",
+  "feature_lane": "v12_top4_mcw8",
+  "description": "Smoke lane C for xgboost_v14_robust_submodels: anchor xgboost_v12 iter14 seed=42 global-best recipe, change exactly one regularization knob by raising top-4 property-type submodel min_child_weight from 5 to 8. Hypothesis: stricter leaf eligibility reduces specialized submodel overfit and seed/fold variance while preserving v12 heterogeneity lift. No dataset/test.json inspection; all category levels and train-derived statistics remain fit inside each fold.",
+  "params_summary": "smoke_lane_c_single_knob_top4_mcw_8",
+  "seed": 42,
+  "run_id": "20260520-133059-smoke-v12_top4_mcw8",
+  "experiment_source": "experiments\\xgboost_v14_robust_submodels\\current_experiment.py",
+  "created_at": "20260520-133059",
+  "change_kind": "hyperparameter",
+  "anchor_run_id": "20260519-012412-deepen-v7_anchor_full_stack_top4"
+}

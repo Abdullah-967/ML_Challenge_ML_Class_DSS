@@ -1,0 +1,13 @@
+{
+  "family": "xgboost_v14_robust_submodels",
+  "stage": "smoke",
+  "feature_lane": "v12_top4_gamma1",
+  "description": "Smoke lane B for xgboost_v14_robust_submodels: anchor xgboost_v12 iter14 seed=42 global-best recipe, change exactly one regularization knob by raising top-4 property-type submodel gamma from 0.5 to 1.0. Hypothesis: stronger split penalty reduces specialized submodel overfit and seed/fold variance while preserving v12 heterogeneity lift. No dataset/test.json inspection; all category levels and train-derived statistics remain fit inside each fold.",
+  "params_summary": "smoke_lane_b_single_knob_top4_gamma_1_0",
+  "seed": 42,
+  "run_id": "20260520-130208-smoke-v12_top4_gamma1",
+  "experiment_source": "experiments\\xgboost_v14_robust_submodels\\current_experiment.py",
+  "created_at": "20260520-130208",
+  "change_kind": "hyperparameter",
+  "anchor_run_id": "20260519-012412-deepen-v7_anchor_full_stack_top4"
+}

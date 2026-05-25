@@ -1,0 +1,23 @@
+{
+  "run_id": "20260518-233738-smoke-xgb2k_hgb_equal_drop_rf",
+  "family": "blend_v1",
+  "stage": "smoke",
+  "feature_lane": "xgb2k_hgb_equal_drop_rf",
+  "description": "blend_v1 smoke lane C (single knob vs lane A = DROP RF). Same XGB (n_est=2000, no submodels) and HGB (max_iter=300, abs_error, native cats) bases as lanes A/B, same preprocessing, same log1p target. Equal-weight blend over the remaining 2 bases (0.5 XGB + 0.5 HGB). Removes the RF base entirely. Anchor: lane A (3-base equal, 50481.36). Lane B (3-base inverse-OOF-MAE, 50209.91) tied with lane A within noise, proving weighting mechanism is not the bottleneck. Lane C tests whether the WEAK BASE itself drags the blend down: if removing the weakest of the three (RF v2 confirmed ~50843) lifts the blend below the 50k floor, then drop-weakest is the right mechanism. Hypothesis: if XGB-solo is ~46.3k and HGB-solo is ~52k, then 0.5/0.5 blend should land near 49k (midpoint of the two solos, with some ensemble lift). Expected runtime ~4-5 min (no RF, no inner split). If lane C lands at or below ~48k MAE, drop-weakest is alive and 2-base deepen targets the pair further. If lane C still regresses vs v7 (46308) by >noise, the cross-family blend diversity axis is structurally dead and the family parks; pivot to a different new family.",
+  "params_summary": "smoke_lane_c_drop_rf_two_base_equal",
+  "seed": 42,
+  "status": "completed",
+  "returncode": 0,
+  "runtime_seconds": 191.20914329995867,
+  "cv_mae": 49123.804846243074,
+  "cv_mae_std": 4956.959189053056,
+  "validation_mae": null,
+  "work_item": "experiments\\blend_v1\\work_items\\20260518-233738-smoke-xgb2k_hgb_equal_drop_rf.json",
+  "experiment": "experiments\\blend_v1\\runs\\20260518-233738-smoke-xgb2k_hgb_equal_drop_rf\\experiment.py",
+  "stdout": "experiments\\blend_v1\\runs\\20260518-233738-smoke-xgb2k_hgb_equal_drop_rf\\stdout.log",
+  "stderr": "experiments\\blend_v1\\runs\\20260518-233738-smoke-xgb2k_hgb_equal_drop_rf\\stderr.log",
+  "change_kind": "feature",
+  "hypothesis_unit": "cross_family_blend_diversity",
+  "feature_group": "ensemble",
+  "anchor_run_id": "20260518-230942-smoke-xgb2k_hgb_rf_equal"
+}

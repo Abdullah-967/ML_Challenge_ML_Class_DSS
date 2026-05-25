@@ -1,0 +1,23 @@
+{
+  "run_id": "20260519-010320-deepen-iter5_anchor_plus_commune_target_enc",
+  "family": "hgb_v1",
+  "stage": "deepen",
+  "feature_lane": "iter5_anchor_plus_commune_target_enc",
+  "description": "hgb_v1 deepen iter6: single knob vs iter5 family best = ADD commune_target_enc as a numeric feature. Smoothed target encoding of commune_first against log1p target with smooth=10 (rf_v2 anchor recipe; mean of fitted commune means blended toward global mean by smooth=10 records). Fold-safe: encoding map fit on train_records only. HGB has native categoricals for commune_first but its internal mean-target gradient is computed per-node, NOT a smoothed global mean over all train rows. Pre-computed target encoding gives HGB a stable numeric signal it cannot derive itself, enabling more aggressive splits in early trees on the target-correlated commune mean. Per-type architecture unchanged (k=15, blend=0.4). Hyperparameters unchanged. Hypothesis: target encoding adds explicit signal of commune average price, distinct from cat index. If iter6 lifts >= band (~1240), iter7 adds cadastral_target_enc; if it ties, HGB internal handling is sufficient. Compare to iter5 (49124.76 +/- 4966.94). Expected runtime ~8 min.",
+  "params_summary": "deepen_iter6_commune_target_enc",
+  "seed": 42,
+  "status": "completed",
+  "returncode": 0,
+  "runtime_seconds": 462.1429705999326,
+  "cv_mae": 49104.2484039114,
+  "cv_mae_std": 4910.829222802105,
+  "validation_mae": null,
+  "work_item": "experiments\\hgb_v1\\work_items\\20260519-010320-deepen-iter5_anchor_plus_commune_target_enc.json",
+  "experiment": "experiments\\hgb_v1\\runs\\20260519-010320-deepen-iter5_anchor_plus_commune_target_enc\\experiment.py",
+  "stdout": "experiments\\hgb_v1\\runs\\20260519-010320-deepen-iter5_anchor_plus_commune_target_enc\\stdout.log",
+  "stderr": "experiments\\hgb_v1\\runs\\20260519-010320-deepen-iter5_anchor_plus_commune_target_enc\\stderr.log",
+  "change_kind": "feature",
+  "hypothesis_unit": "commune_target_encoding",
+  "feature_group": "geography",
+  "anchor_run_id": "20260519-005314-deepen-iter4_anchor_blend_04"
+}

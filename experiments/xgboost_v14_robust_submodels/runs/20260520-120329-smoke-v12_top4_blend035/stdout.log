@@ -1,0 +1,16 @@
+fold_0_mae: 44,586.2103 (269.15s)
+fold_1_mae: 40,995.4634 (320.44s)
+fold_2_mae: 40,638.4447 (279.63s)
+fold_3_mae: 56,111.1416 (1171.88s)
+fold_4_mae: 48,814.8607 (471.67s)
+cv_mae: 46,229.224122
+cv_mae_std: 5,756.498431
+runtime_seconds: 2513.08
+{
+  "cv_mae": 46229.22412173117,
+  "cv_mae_std": 5756.498431318216,
+  "runtime_seconds": 2513.0806863000034,
+  "splits": 5,
+  "seed": 42,
+  "experiment": "C:\\Users\\abdul\\OneDrive - Tilburg University\\DSS_Semester_1\\block4\\machine_learning\\ml_challenge\\ml_challenge_code\\experiments\\xgboost_v14_robust_submodels\\runs\\20260520-120329-smoke-v12_top4_blend035\\experiment.py"
+}

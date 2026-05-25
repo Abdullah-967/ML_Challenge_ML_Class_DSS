@@ -1,0 +1,10 @@
+{
+  "family": "blend_v1",
+  "active_stage": "smoke",
+  "created_at": "20260518-230715",
+  "stage_counts": {
+    "smoke": 3
+  },
+  "latest_run_id": "20260518-233738-smoke-xgb2k_hgb_equal_drop_rf",
+  "best_run_id": "20260518-233738-smoke-xgb2k_hgb_equal_drop_rf"
+}

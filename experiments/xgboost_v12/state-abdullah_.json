@@ -1,0 +1,11 @@
+{
+  "family": "xgboost_v12",
+  "active_stage": "deepen",
+  "created_at": "20260515-221809",
+  "stage_counts": {
+    "smoke": 3,
+    "deepen": 8
+  },
+  "latest_run_id": "20260518-212318-deepen-v7_anchor_per_type_mcw3",
+  "best_run_id": "20260518-201230-deepen-v7_anchor_per_type_lr04"
+}

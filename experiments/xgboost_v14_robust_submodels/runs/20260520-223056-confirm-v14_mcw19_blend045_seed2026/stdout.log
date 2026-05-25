@@ -1,0 +1,16 @@
+fold_0_mae: 43,415.5834 (307.29s)
+fold_1_mae: 43,597.2653 (346.20s)
+fold_2_mae: 49,994.7352 (353.50s)
+fold_3_mae: 48,508.6952 (365.01s)
+fold_4_mae: 50,031.8791 (355.94s)
+cv_mae: 47,109.631645
+cv_mae_std: 2,993.440886
+runtime_seconds: 1728.28
+{
+  "cv_mae": 47109.63164511476,
+  "cv_mae_std": 2993.440886084268,
+  "runtime_seconds": 1728.2813734000083,
+  "splits": 5,
+  "seed": 2026,
+  "experiment": "C:\\Users\\abdul\\OneDrive - Tilburg University\\DSS_Semester_1\\block4\\machine_learning\\ml_challenge\\ml_challenge_code\\experiments\\xgboost_v14_robust_submodels\\runs\\20260520-223056-confirm-v14_mcw19_blend045_seed2026\\experiment.py"
+}

@@ -1,0 +1,15 @@
+{
+  "family": "xgboost_v12",
+  "stage": "confirm",
+  "feature_lane": "v12_iter14_confirm_seed2026",
+  "description": "v12 STAGE 4 CONFIRM v2: iter14 family-best recipe at KFold seed=2026. Recipe = full 6-knob heterogeneity stack (depth=7, BLEND=0.4, lr=0.04, subsample=0.9, colsample=0.7, gamma=0.5) on top-4 property_types. iter14 seed=42 was 46228.37 (-80 vs v7 anchor). iter10 (smaller stack) at seed=2026 was 47186.56; iter14 with the full stack on top-4 should land below that. 2-seed mean vs v7 promoted 46770.55 decides promote/park.",
+  "params_summary": "confirm_iter14_recipe_seed2026",
+  "seed": 2026,
+  "run_id": "20260519-020504-deepen-v12_iter14_confirm_seed2026",
+  "experiment_source": "experiments\\xgboost_v12\\current_experiment.py",
+  "created_at": "20260519-020504",
+  "change_kind": "hyperparameter",
+  "hypothesis_unit": "per_type_hyperparam_heterogeneity",
+  "feature_group": "n_a",
+  "anchor_run_id": "20260519-012412-deepen-v7_anchor_full_stack_top4"
+}

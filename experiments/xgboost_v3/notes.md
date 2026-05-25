@@ -48,8 +48,8 @@ under our 5-fold protocol), but xgboost_v3 trained on the same 3 features is
 
 ## Artifacts
 
-- `experiments/xgboost_v3/predicted.json` (6843 predictions)
-- `experiments/xgboost_v3/predicted.zip`
+- `experiments/xgboost_v3/notebooks/xgboost_v3/predicted.json` (6843 predictions)
+- `experiments/xgboost_v3/notebooks/xgboost_v3/predicted.zip`
 - `experiments/xgboost_v3/best_experiment.py`
 
 ## Stage Summary

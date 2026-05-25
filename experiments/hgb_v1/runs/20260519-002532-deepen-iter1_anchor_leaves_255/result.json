@@ -1,0 +1,23 @@
+{
+  "run_id": "20260519-002532-deepen-iter1_anchor_leaves_255",
+  "family": "hgb_v1",
+  "stage": "deepen",
+  "feature_lane": "iter1_anchor_leaves_255",
+  "description": "hgb_v1 deepen iter2: single knob vs iter1 family best = max_leaf_nodes 127 -> 255. Iter1 (leaves=127) lifted -272.89 vs lane C anchor; tied within noise but directionally positive. Push the leaves axis once more to test saturation vs slope. If iter2 lifts cumulatively (e.g., -500+ total vs lane C), leaves axis has more signal. If iter2 ties or regresses vs iter1, leaves saturated near 127 and iter3 pivots to a different cap-axis knob (lr+max_iter pair). Estimator otherwise unchanged: max_iter=500, lr=0.05, min_samples_leaf=20, l2_regularization=0.1, abs_error, log1p, native cats. Anchor for comparison: iter1 (49679.70 +/- 4985.93). Expected runtime ~2 min (leaves doubling roughly 1.5x runtime per iter1->prior empirical scaling).",
+  "params_summary": "deepen_iter2_max_leaf_255",
+  "seed": 42,
+  "status": "completed",
+  "returncode": 0,
+  "runtime_seconds": 129.90008469996974,
+  "cv_mae": 49721.14239665013,
+  "cv_mae_std": 4931.687308419515,
+  "validation_mae": null,
+  "work_item": "experiments\\hgb_v1\\work_items\\20260519-002532-deepen-iter1_anchor_leaves_255.json",
+  "experiment": "experiments\\hgb_v1\\runs\\20260519-002532-deepen-iter1_anchor_leaves_255\\experiment.py",
+  "stdout": "experiments\\hgb_v1\\runs\\20260519-002532-deepen-iter1_anchor_leaves_255\\stdout.log",
+  "stderr": "experiments\\hgb_v1\\runs\\20260519-002532-deepen-iter1_anchor_leaves_255\\stderr.log",
+  "change_kind": "hyperparameter",
+  "hypothesis_unit": "hgb_capacity_axis",
+  "feature_group": "n_a",
+  "anchor_run_id": "20260519-002220-deepen-lane_c_anchor_leaves_127"
+}

@@ -1,0 +1,23 @@
+{
+  "run_id": "20260519-104726-smoke-v7full_hgb_iter7_w09",
+  "family": "blend_v2_v7_hgb",
+  "stage": "smoke",
+  "feature_lane": "v7full_hgb_iter7_w09",
+  "description": "blend_v2_v7_hgb smoke lane B: single knob vs lane A = W_V7 0.7 -> 0.9 (W_HGB 0.3 -> 0.1). Lane A regressed +1591 vs v7 solo. Test whether reducing HGB weight to 10% recovers the loss toward v7 baseline. If lane B regresses linearly (~+530), the HGB component is systematically biased relative to v7 and any positive blend weight hurts (no blend mechanism can beat v7). If lane B ties or lifts vs v7, then a small HGB injection at 10% is the right zone and lane C (w=0.95) tunes further. Anchor: lane A (47898.94 +/- 4787.11). Expected runtime ~32 min.",
+  "params_summary": "smoke_lane_b_w09",
+  "seed": 42,
+  "status": "timeout",
+  "returncode": null,
+  "runtime_seconds": 2400.121184599935,
+  "cv_mae": null,
+  "cv_mae_std": null,
+  "validation_mae": null,
+  "work_item": "experiments\\blend_v2_v7_hgb\\work_items\\20260519-104726-smoke-v7full_hgb_iter7_w09.json",
+  "experiment": "experiments\\blend_v2_v7_hgb\\runs\\20260519-104726-smoke-v7full_hgb_iter7_w09\\experiment.py",
+  "stdout": "experiments\\blend_v2_v7_hgb\\runs\\20260519-104726-smoke-v7full_hgb_iter7_w09\\stdout.log",
+  "stderr": "experiments\\blend_v2_v7_hgb\\runs\\20260519-104726-smoke-v7full_hgb_iter7_w09\\stderr.log",
+  "change_kind": "hyperparameter",
+  "hypothesis_unit": "v7_hgb_stacking_blend",
+  "feature_group": "ensemble",
+  "anchor_run_id": "20260519-101319-smoke-v7full_hgb_iter7_w07"
+}

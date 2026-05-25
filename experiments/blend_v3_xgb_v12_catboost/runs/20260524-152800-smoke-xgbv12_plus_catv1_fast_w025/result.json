@@ -1,0 +1,19 @@
+{
+  "run_id": "20260524-152800-smoke-xgbv12_plus_catv1_fast_w025",
+  "family": "blend_v3_xgb_v12_catboost",
+  "stage": "smoke",
+  "feature_lane": "xgbv12_plus_catv1_fast_w025",
+  "description": "blend_v3_xgb_v12_catboost smoke lane A (NEW family): blend the stored xgboost_v12 family-best checkpoint with a faster CatBoost diversity source. Recipe: 0.75 * xgboost_v12 best_experiment + 0.25 * catboost_v1 with MAE loss, log1p target, iterations=1000, depth=6, learning_rate=0.05, l2=8.0, min_data_in_leaf=20, subsample=0.8. Local one-fold debug improved xgboost_v12 from 46726 to 46422, so this is the first new-family candidate with a plausible path below the 46191 global best. Single family change = add the CatBoost blend branch at fixed weight 0.25.",
+  "params_summary": "0.75*xgboost_v12_best_experiment+0.25*catboost_v1_fast,catboost(iter=1000,lr=0.05,depth=6,l2=8.0,min_data_in_leaf=20,subsample=0.8,loss=MAE,log1p)",
+  "seed": 42,
+  "status": "completed",
+  "returncode": 0,
+  "runtime_seconds": 2379.9883907999993,
+  "cv_mae": 47825.42860687354,
+  "cv_mae_std": 4854.52999314903,
+  "validation_mae": null,
+  "work_item": "experiments\\blend_v3_xgb_v12_catboost\\work_items\\20260524-152800-smoke-xgbv12_plus_catv1_fast_w025.json",
+  "experiment": "experiments\\blend_v3_xgb_v12_catboost\\runs\\20260524-152800-smoke-xgbv12_plus_catv1_fast_w025\\experiment.py",
+  "stdout": "experiments\\blend_v3_xgb_v12_catboost\\runs\\20260524-152800-smoke-xgbv12_plus_catv1_fast_w025\\stdout.log",
+  "stderr": "experiments\\blend_v3_xgb_v12_catboost\\runs\\20260524-152800-smoke-xgbv12_plus_catv1_fast_w025\\stderr.log"
+}

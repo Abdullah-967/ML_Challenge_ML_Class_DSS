@@ -1,0 +1,11 @@
+{
+  "family": "hgb_v1",
+  "active_stage": "deepen",
+  "created_at": "20260519-000840",
+  "stage_counts": {
+    "smoke": 3,
+    "deepen": 8
+  },
+  "latest_run_id": "20260519-012337-deepen-iter7_anchor_per_type_leaves255_top2",
+  "best_run_id": "20260519-011322-deepen-iter6_anchor_plus_transfer4"
+}

@@ -1,0 +1,10 @@
+{
+  "family": "xgboost_v13_seed_ensemble",
+  "active_stage": "smoke",
+  "created_at": "20260519-223218",
+  "stage_counts": {
+    "smoke": 2
+  },
+  "latest_run_id": "20260519-234034-smoke-v7_full_seed_bag_3_logspace",
+  "best_run_id": "20260519-223357-smoke-v7_full_seed_bag_3"
+}

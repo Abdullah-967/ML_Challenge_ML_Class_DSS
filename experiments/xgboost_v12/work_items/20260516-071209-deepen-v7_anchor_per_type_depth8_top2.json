@@ -1,0 +1,15 @@
+{
+  "family": "xgboost_v12",
+  "stage": "deepen",
+  "feature_lane": "v7_anchor_per_type_depth8_top2",
+  "description": "v12 deepen iter2 (heterogeneity-by-depth-magnitude): single knob = increase top-2 sub-model max_depth from 7 (lane A) to 8. Same coverage as lane A (UNE MAISON + UN APPARTEMENT only). Iter1 broadened coverage to top-3 with depth=7 (tied at 46311.74); this iter goes deeper instead of broader. Tests whether depth=8 in the two highest-volume types extracts more signal. Anchor for comparison: lane A 20260515-222325 (46301.57 +/- 5744.59); v7 anchor 46308.02.",
+  "params_summary": "deepen_iter2_per_type_depth8_top2",
+  "seed": 42,
+  "run_id": "20260516-071209-deepen-v7_anchor_per_type_depth8_top2",
+  "experiment_source": "experiments\\xgboost_v12\\current_experiment.py",
+  "created_at": "20260516-071209",
+  "change_kind": "hyperparameter",
+  "hypothesis_unit": "per_type_hyperparam_heterogeneity",
+  "feature_group": "n_a",
+  "anchor_run_id": "20260515-222325-smoke-v7_anchor_per_type_depth"
+}

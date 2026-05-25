@@ -1,0 +1,15 @@
+{
+  "family": "xgboost_v12",
+  "stage": "deepen",
+  "feature_lane": "v7_anchor_per_type_lr035_top4",
+  "description": "v12 deepen iter15 (final, per-type lr fine-tune): single knob vs iter14 family best = LOW_LR_VALUE 0.04 -> 0.035 for top-4 sub-models. lr axis is the only knob with proven directional lift (0.05->0.04 gave -10 at iter6); pushing further to extract residual signal. Last deepen slot in the 15-iter budget.",
+  "params_summary": "deepen_iter15_per_type_lr035_top4",
+  "seed": 42,
+  "run_id": "20260519-014414-deepen-v7_anchor_per_type_lr035_top4",
+  "experiment_source": "experiments\\xgboost_v12\\current_experiment.py",
+  "created_at": "20260519-014414",
+  "change_kind": "hyperparameter",
+  "hypothesis_unit": "per_type_hyperparam_heterogeneity",
+  "feature_group": "n_a",
+  "anchor_run_id": "20260519-012412-deepen-v7_anchor_full_stack_top4"
+}

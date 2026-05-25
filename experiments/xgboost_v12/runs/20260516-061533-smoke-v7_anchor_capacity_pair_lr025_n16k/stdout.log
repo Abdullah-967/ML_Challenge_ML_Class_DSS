@@ -1,0 +1,16 @@
+fold_0_mae: 46,463.9996 (421.03s)
+fold_1_mae: 48,529.9881 (412.19s)
+fold_2_mae: 40,623.9924 (425.88s)
+fold_3_mae: 56,196.2227 (416.58s)
+fold_4_mae: 49,006.9879 (417.30s)
+cv_mae: 48,164.238133
+cv_mae_std: 5,002.057418
+runtime_seconds: 2093.40
+{
+  "cv_mae": 48164.23813252253,
+  "cv_mae_std": 5002.057418483956,
+  "runtime_seconds": 2093.3960565000016,
+  "splits": 5,
+  "seed": 42,
+  "experiment": "C:\\Users\\abdul\\OneDrive - Tilburg University\\DSS_Semester_1\\block4\\machine_learning\\ml_challenge\\ml_challenge_cursor\\experiments\\xgboost_v12\\runs\\20260516-061533-smoke-v7_anchor_capacity_pair_lr025_n16k\\experiment.py"
+}

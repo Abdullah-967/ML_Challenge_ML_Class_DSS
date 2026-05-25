@@ -1,0 +1,10 @@
+{
+  "family": "catboost_v1",
+  "active_stage": "smoke",
+  "created_at": "20260524-142608",
+  "stage_counts": {
+    "smoke": 1
+  },
+  "latest_run_id": "20260524-143029-smoke-v14_anchor_native_cats",
+  "best_run_id": null
+}

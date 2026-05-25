@@ -1,0 +1,21 @@
+{
+  "run_id": "20260520-135733-deepen-v12_top4_mcw12",
+  "family": "xgboost_v14_robust_submodels",
+  "stage": "deepen",
+  "feature_lane": "v12_top4_mcw12",
+  "description": "Deepen iter1 for xgboost_v14_robust_submodels: chain from smoke lane C family-best mcw8, change exactly one regularization knob by raising top-4 property-type submodel min_child_weight from 8 to 12. Hypothesis: if mcw8's tiny raw lift came from reducing specialized submodel overfit, a modest further increase may improve stability or reveal the local optimum. No dataset/test.json inspection; all category levels and train-derived statistics remain fit inside each fold.",
+  "params_summary": "deepen_iter1_single_knob_top4_mcw_12",
+  "seed": 42,
+  "status": "timeout",
+  "returncode": null,
+  "runtime_seconds": 3905.717405100004,
+  "cv_mae": 46214.117668739964,
+  "cv_mae_std": 5755.862528803203,
+  "validation_mae": null,
+  "work_item": "experiments\\xgboost_v14_robust_submodels\\work_items\\20260520-135733-deepen-v12_top4_mcw12.json",
+  "experiment": "experiments\\xgboost_v14_robust_submodels\\runs\\20260520-135733-deepen-v12_top4_mcw12\\experiment.py",
+  "stdout": "experiments\\xgboost_v14_robust_submodels\\runs\\20260520-135733-deepen-v12_top4_mcw12\\stdout.log",
+  "stderr": "experiments\\xgboost_v14_robust_submodels\\runs\\20260520-135733-deepen-v12_top4_mcw12\\stderr.log",
+  "change_kind": "hyperparameter",
+  "anchor_run_id": "20260520-133059-smoke-v12_top4_mcw8"
+}

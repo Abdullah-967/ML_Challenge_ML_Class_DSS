@@ -1,0 +1,15 @@
+{
+  "family": "xgboost_v12",
+  "stage": "deepen",
+  "feature_lane": "v7_anchor_full_stack_top3",
+  "description": "v12 deepen iter13 (extend full heterogeneity stack to top-3): single knob vs iter12 family best = grow DEEP_SUBMODEL_TYPES tuple from top-2 to top-3 (add TERRAIN DE TYPE TERRE ET PRE). All 6 heterogeneity knobs (depth=7, BLEND=0.4, lr=0.04, subsample=0.9, colsample=0.7, gamma=0.5) now apply to the third type too. Iter1 previously tested top-3 with just depth=7 and tied; testing whether richer stack lifts on top-3.",
+  "params_summary": "deepen_iter13_full_stack_top3",
+  "seed": 42,
+  "run_id": "20260519-010406-deepen-v7_anchor_full_stack_top3",
+  "experiment_source": "experiments\\xgboost_v12\\current_experiment.py",
+  "created_at": "20260519-010406",
+  "change_kind": "hyperparameter",
+  "hypothesis_unit": "per_type_hyperparam_heterogeneity",
+  "feature_group": "n_a",
+  "anchor_run_id": "20260519-004232-deepen-v7_anchor_per_type_gamma05"
+}

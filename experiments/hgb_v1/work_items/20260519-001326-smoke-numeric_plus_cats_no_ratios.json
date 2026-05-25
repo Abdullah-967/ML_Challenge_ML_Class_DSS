@@ -1,0 +1,15 @@
+{
+  "family": "hgb_v1",
+  "stage": "smoke",
+  "feature_lane": "numeric_plus_cats_no_ratios",
+  "description": "hgb_v1 smoke lane C (numeric + cats, drop ratios + built_rel_type): identical HGB estimator config to lane A. Keeps the 6 native categoricals via boolean mask (property_type, commune_first, cadastral_first, transaction_type, dept_code, region_code) but drops the 6 derived ratios (built_per_premise, land_per_lot, commercial_share, apt_share, houses_per_premise, built_per_land) AND the built_rel_type group statistic. Lane C vs lane A delta = ratios + built_rel_type contribution; lane C vs lane B (numeric only) = cats contribution. This is the cleanest isolation of which feature group carries the lift. Anchor: lane A 20260519-000955 (49877.56 +/- 4979.97). Expected: if HGB extracts ratio signal from raw counts/areas via tree splits, lane C ties lane A within noise; if the engineered ratios are doing real work, lane C regresses.",
+  "params_summary": "smoke_lane_c_numeric_plus_cats_drop_ratios",
+  "seed": 42,
+  "run_id": "20260519-001326-smoke-numeric_plus_cats_no_ratios",
+  "experiment_source": "experiments\\hgb_v1\\current_experiment.py",
+  "created_at": "20260519-001326",
+  "change_kind": "feature",
+  "hypothesis_unit": "hgb_feature_completeness",
+  "feature_group": "structural_geo",
+  "anchor_run_id": "20260519-000955-smoke-full_v7_features"
+}

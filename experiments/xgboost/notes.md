@@ -25,8 +25,8 @@ vs HGB iter21 (50934.78): -1249 at seed=42 (real win, threshold ~1183), -1107 at
 
 ## Artifacts
 
-- `experiments/xgboost/predicted.json` (6843 predictions)
-- `experiments/xgboost/predicted.zip`
+- `experiments/xgboost/notebooks/xgboost/predicted.json` (6843 predictions)
+- `experiments/xgboost/notebooks/xgboost/predicted.zip`
 
 ## Stage Summary Tables
 

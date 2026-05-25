@@ -1,0 +1,23 @@
+{
+  "run_id": "20260515-222325-smoke-v7_anchor_per_type_depth",
+  "family": "xgboost_v12",
+  "stage": "smoke",
+  "feature_lane": "v7_anchor_per_type_depth",
+  "description": "v12 smoke lane A (pure-XGB architecture probe at v7 anchor): single knob = per-type sub-model max_depth heterogeneity. v7 promoted (2-seed mean 46770.55) and v8 tune confirmed every global hyperparameter axis (lr, max_depth, mcw, subsample, colsample, reg_lambda) is saturated at the v7 anchor. Untested axis: each per-type sub-model currently inherits depth=6 identically. Hypothesis: the two highest-volume property types (UNE MAISON 10085 records ~37%, UN APPARTEMENT 6443 ~24%) have enough samples to support a deeper tree (depth=7) than the long-tail sparse types. Recipe: keep global model + 13 sparse-type sub-models at depth=6 (= v7 anchor); flip top-2 sub-models to depth=7. All other hyperparameters (n_est=8000, lr=0.05, mcw=5, subsample=0.8, colsample=0.6) and the feature set are identical to v7. Compare cv_mae to v7 anchor 46308.02 +/- 5754.24 (seed=42).",
+  "params_summary": "smoke_lane_a_per_type_depth_top2",
+  "seed": 42,
+  "status": "completed",
+  "returncode": 0,
+  "runtime_seconds": 1050.5611045999976,
+  "cv_mae": 46301.57199703391,
+  "cv_mae_std": 5744.594547872888,
+  "validation_mae": null,
+  "work_item": "experiments\\xgboost_v12\\work_items\\20260515-222325-smoke-v7_anchor_per_type_depth.json",
+  "experiment": "experiments\\xgboost_v12\\runs\\20260515-222325-smoke-v7_anchor_per_type_depth\\experiment.py",
+  "stdout": "experiments\\xgboost_v12\\runs\\20260515-222325-smoke-v7_anchor_per_type_depth\\stdout.log",
+  "stderr": "experiments\\xgboost_v12\\runs\\20260515-222325-smoke-v7_anchor_per_type_depth\\stderr.log",
+  "change_kind": "hyperparameter",
+  "hypothesis_unit": "per_type_hyperparam_heterogeneity",
+  "feature_group": "n_a",
+  "anchor_run_id": "20260509-192702-deepen-v6_capacity_path"
+}

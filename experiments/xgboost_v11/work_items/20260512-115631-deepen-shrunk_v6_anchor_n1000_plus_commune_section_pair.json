@@ -1,0 +1,15 @@
+{
+  "family": "xgboost_v11",
+  "stage": "deepen",
+  "feature_lane": "shrunk_v6_anchor_n1000_plus_commune_section_pair",
+  "description": "v11 deepen iter2 (axis D): on top of the shrunk v6 anchor (n_est=1000, family-best 48772.08), add commune_section_pair = '{commune_first}|{cadastral_first}' as a single native XGBoost categorical. Tests whether the 846-value cadastral granularity carries marginal signal beyond commune_first + cadastral_first independently. Reverts the prior null axis E cross to keep a clean single-knob delta vs the anchor.",
+  "params_summary": "single_knob=commune_section_pair",
+  "seed": 42,
+  "run_id": "20260512-115631-deepen-shrunk_v6_anchor_n1000_plus_commune_section_pair",
+  "experiment_source": "experiments\\xgboost_v11\\current_experiment.py",
+  "created_at": "20260512-115631",
+  "change_kind": "feature",
+  "hypothesis_unit": "geo_granularity",
+  "feature_group": "geography",
+  "anchor_run_id": "20260510-134430-smoke-shrunk_v6_anchor_n1000"
+}

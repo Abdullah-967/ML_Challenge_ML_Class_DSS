@@ -1,0 +1,13 @@
+{
+  "family": "xgboost_v5",
+  "stage": "deepen",
+  "feature_lane": "v5_iter10_submodel_mcw16_seed2026",
+  "description": "Confirm the new xgboost_v5 family-best mcw16 specialist-regularization recipe with alternate KFold random_state=2026. No recipe, feature, preprocessing, or test-derived change.",
+  "params_summary": "confirm_seed2026_submodel_mcw16_on_v5_iter10",
+  "seed": 2026,
+  "run_id": "20260524-151603-deepen-v5_iter10_submodel_mcw16_seed2026",
+  "experiment_source": "experiments\\xgboost_v5\\runs\\20260524-144945-deepen-v5_iter10_submodel_mcw16\\experiment.py",
+  "created_at": "20260524-151603",
+  "change_kind": "diagnostic",
+  "anchor_run_id": "20260524-144945-deepen-v5_iter10_submodel_mcw16"
+}

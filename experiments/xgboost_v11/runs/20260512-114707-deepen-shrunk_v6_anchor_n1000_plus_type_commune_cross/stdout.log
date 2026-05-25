@@ -1,0 +1,16 @@
+fold_0_mae: 47,605.6234 (57.48s)
+fold_1_mae: 51,001.2668 (63.41s)
+fold_2_mae: 40,995.7411 (56.88s)
+fold_3_mae: 56,018.4088 (58.28s)
+fold_4_mae: 49,388.9365 (42.33s)
+cv_mae: 49,001.995334
+cv_mae_std: 4,887.265674
+runtime_seconds: 279.44
+{
+  "cv_mae": 49001.99533352967,
+  "cv_mae_std": 4887.265673786929,
+  "runtime_seconds": 279.44354140001815,
+  "splits": 5,
+  "seed": 42,
+  "experiment": "C:\\Users\\abdul\\OneDrive - Tilburg University\\DSS_Semester_1\\block4\\machine_learning\\ml_challenge\\ml_challenge_cursor\\experiments\\xgboost_v11\\runs\\20260512-114707-deepen-shrunk_v6_anchor_n1000_plus_type_commune_cross\\experiment.py"
+}

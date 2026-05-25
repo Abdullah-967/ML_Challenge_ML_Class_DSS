@@ -1,0 +1,15 @@
+{
+  "family": "xgboost_v12",
+  "stage": "deepen",
+  "feature_lane": "v7_anchor_per_type_lr04",
+  "description": "v12 deepen iter6 (per-type lr): single knob vs iter5 family best = top-2 sub-models use learning_rate=0.04 instead of 0.05. v8 tune confirmed global lr=0.05 is saturated; per-type lr is untested. Hypothesis: high-volume types (large sample size per sub-model fit) benefit from slower learning to extract more signal. Other settings unchanged (BLEND=0.4 for top-2, depth=7 for top-2, n_est=8000). Compare to iter5 46287.60 +/- 5737.58.",
+  "params_summary": "deepen_iter6_per_type_lr04",
+  "seed": 42,
+  "run_id": "20260518-201230-deepen-v7_anchor_per_type_lr04",
+  "experiment_source": "experiments\\xgboost_v12\\current_experiment.py",
+  "created_at": "20260518-201230",
+  "change_kind": "hyperparameter",
+  "hypothesis_unit": "per_type_hyperparam_heterogeneity",
+  "feature_group": "n_a",
+  "anchor_run_id": "20260518-172139-deepen-v7_anchor_per_type_blend04"
+}

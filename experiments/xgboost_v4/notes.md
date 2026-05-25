@@ -53,8 +53,9 @@ xgboost_v4 is the new best-performing family across all explored families.
 
 ## Artifacts
 
-- `experiments/xgboost_v4/predicted.json` (6843 predictions, sample[0]=47519)
-- `experiments/xgboost_v4/predicted.zip`
+- `experiments/xgboost_v4/notebooks/xgboost_v4/xgboost_v4.ipynb`
+- Prediction artifacts should be regenerated package-local by the accepted
+  notebook if v4 is re-submitted.
 - `experiments/xgboost_v4/best_experiment.py`
 
 ## Stage Summary

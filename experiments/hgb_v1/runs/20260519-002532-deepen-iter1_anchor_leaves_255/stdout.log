@@ -1,0 +1,16 @@
+fold_0_mae: 49,541.5123 (29.74s)
+fold_1_mae: 51,211.3189 (24.38s)
+fold_2_mae: 41,489.0731 (25.17s)
+fold_3_mae: 56,899.0332 (25.22s)
+fold_4_mae: 49,464.7744 (24.75s)
+cv_mae: 49,721.142397
+cv_mae_std: 4,931.687308
+runtime_seconds: 129.90
+{
+  "cv_mae": 49721.14239665013,
+  "cv_mae_std": 4931.687308419515,
+  "runtime_seconds": 129.90008469996974,
+  "splits": 5,
+  "seed": 42,
+  "experiment": "C:\\Users\\aldal\\OneDrive - Tilburg University\\DSS_Semester_1\\block4\\machine_learning\\ml_challenge\\ml_challenge_cursor\\experiments\\hgb_v1\\runs\\20260519-002532-deepen-iter1_anchor_leaves_255\\experiment.py"
+}
